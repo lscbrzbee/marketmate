@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;700&display=swap" rel="stylesheet">
-<title>MarketMate — Protótipo V1</title>
+<title>MarketMate — Demonstração para mercados</title>
+<meta name="description" content="MarketMate: monte sua lista e compare preços nos mercados perto de você. Área do mercado com cadastro manual, planilha modelo e conexão de sistema.">
 <style>
 :root{
   color-scheme:only light;
@@ -851,6 +852,7 @@ footer{padding:30px 4px 6px}
 .screen[data-view="parceiro"] .list-pill,
 .screen[data-view="parceiro"] .footer-partner{display:none}
 .screen[data-view="parceiro"] .topbar-in{padding-bottom:8px}
+.screen[data-view="parceiro"] .scroll{padding:24px 18px 36px}
 
 /* Folhas e avisos dentro da tela do app */
 .modal-back{position:absolute;inset:0;z-index:80}
@@ -2043,6 +2045,101 @@ h1,h2,h3,.m-name,.market-name,.row-title,.sheet-title,.detail-section,
   .m-meta{font-size:12px;letter-spacing:-.01em}
   .m-choose{padding:6px 9px}
 }
+
+/* ===== Área do mercado: acesso, dashboard e cadastro =====
+   Topo discreto (sem bloco gigante), mesma pele aprovada. */
+.partner-top{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin:6px 0 8px}
+.partner-top .grow{flex:1 1 200px;min-width:0}
+.partner-kicker2{color:var(--picante-escuro);font-size:12.5px;letter-spacing:.02em}
+.partner-top h1{font-size:24px;line-height:1.2;letter-spacing:-.02em;margin:3px 0 4px;color:var(--ferrugem)}
+.partner-top p{margin:0;color:var(--apoio);font-size:13.5px;line-height:1.55}
+.partner-avatar{
+  width:52px;height:52px;border-radius:16px;background:var(--laranja);color:var(--profundo);
+  display:grid;place-items:center;font-size:18px;flex:none;
+}
+.m-foto.m-iniciais{
+  display:grid;place-items:center;background:var(--laranja);color:var(--profundo);
+  font-size:17px;object-fit:initial;
+}
+.m-foto.sm.m-iniciais{font-size:14px}
+.chosen-iniciais{
+  height:150px;border-radius:18px;background:var(--pessego-claro);color:var(--ferrugem);
+  display:grid;place-items:center;font-size:44px;margin-bottom:14px;
+}
+.badge-real{background:var(--cha);color:var(--verde-escuro)}
+.demo-note{
+  background:var(--pessego-claro);border-radius:14px;padding:11px 13px;margin:14px 0 4px;
+  color:var(--ferrugem);font-size:12.5px;line-height:1.55;
+}
+.auth-card{margin-top:16px}
+.demo-access{margin-top:16px;background:var(--pessego-claro);border:1px solid var(--cenoura)}
+.demo-access h2{margin:0 0 4px;font-size:18px;color:var(--ferrugem)}
+.demo-access .btn{width:100%;min-height:56px;font-size:16px;margin-top:12px}
+.demo-access .btn-ghost{margin-top:8px;min-height:48px;font-size:14.5px}
+.demo-cred{background:var(--branco);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14px;line-height:1.7;color:var(--ferrugem)}
+.demo-cred span{color:var(--apoio)}
+.badge-demo{background:var(--cenoura);color:var(--profundo)}
+.auth-card h2{margin:0 0 4px;font-size:18px;color:var(--ferrugem)}
+.auth-switch{margin:14px 0 4px}
+.field textarea{
+  width:100%;min-height:76px;border:1px solid var(--separator);border-radius:12px;
+  background:var(--fill);padding:12px 14px;font-size:15px;resize:vertical;
+}
+.field input[type="file"]{padding:12px 14px;background:var(--branco)}
+.account-chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.account-chip{
+  border:1px solid var(--separator-strong);background:var(--branco);color:var(--ferrugem);
+  border-radius:999px;min-height:44px;padding:0 16px;font-size:13.5px;
+}
+.method-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 12px}
+.method-btn{
+  border:1px solid var(--separator-strong);background:var(--branco);color:var(--apoio);
+  border-radius:16px;min-height:76px;padding:12px 8px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+}
+.method-btn b{color:var(--ferrugem);font-size:14.5px;line-height:1.25}
+.method-btn span{font-size:11.5px;line-height:1.35}
+.method-btn.active{background:var(--pessego-claro);border-color:var(--laranja);color:var(--ferrugem);box-shadow:inset 0 0 0 1.5px var(--laranja)}
+.method-btn.active b{color:var(--picante-escuro)}
+.report-card{margin-top:12px}
+.report-row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;font-size:13.5px;color:var(--apoio)}
+.report-row+.report-row{border-top:1px solid var(--separator)}
+.report-row b{color:var(--ferrugem);text-align:right}
+/* Competitividade: produtos do mercado que entraram nas listas */
+.list-report{margin-top:14px}
+.list-report h2{margin:0 0 4px;font-size:17px;color:var(--ferrugem)}
+.list-report .list-sub{margin:0;color:var(--apoio);font-size:13px;line-height:1.55}
+.list-total{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 2px}
+.list-total b{font-size:40px;line-height:1;color:var(--ferrugem);letter-spacing:-.02em}
+.list-total span{color:var(--apoio);font-size:13.5px;line-height:1.45;flex:1 1 180px}
+.share-bar{height:10px;border-radius:999px;background:var(--pessego-claro);overflow:hidden;margin:2px 0 6px}
+.share-bar i{display:block;height:100%;background:var(--laranja);border-radius:999px}
+.entry-row{padding:9px 0}
+.entry-row+.entry-row{border-top:1px solid var(--separator)}
+.entry-top{display:flex;justify-content:space-between;gap:16px;font-size:13.5px;color:var(--apoio)}
+.entry-top b{color:var(--ferrugem);text-align:right;white-space:nowrap}
+.entry-bar{height:6px;border-radius:999px;background:var(--pessego-claro);overflow:hidden;margin-top:6px}
+.entry-bar i{display:block;height:100%;background:var(--cenoura);border-radius:999px}
+.list-report .list-note{margin:10px 0 0;color:var(--apoio);font-size:12.5px;line-height:1.55}
+.download-model{width:100%;min-height:58px;font-size:16px;margin-top:6px}
+.upload-model{width:100%;min-height:54px}
+.barcode-row{display:flex;gap:8px}
+.barcode-row input{flex:1;min-width:0}
+.barcode-row .btn{flex:none}
+.foto-preview{width:76px;height:76px;border-radius:16px;object-fit:cover;display:block;margin-top:10px;background:var(--pessego-claro)}
+.scanner-video{width:100%;max-height:52dvh;border-radius:18px;background:var(--profundo);display:block;object-fit:cover}
+.partner-empty{text-align:center;padding:28px 18px}
+.partner-empty h3{margin:0 0 6px;font-size:17px;color:var(--ferrugem)}
+.partner-empty p{margin:0 auto 16px;color:var(--apoio);font-size:13.5px;line-height:1.55;max-width:340px}
+.partner-row-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn-danger{background:var(--pessego);color:var(--picante-escuro)}
+@media (max-width:380px){
+  .method-btn{min-height:84px;padding:10px 5px}
+  .method-btn b{font-size:13.5px}
+  .barcode-row{flex-direction:column}
+  .barcode-row .btn{width:100%}
+}
+
 </style>
 </head>
 <body>
@@ -2098,7 +2195,7 @@ h1,h2,h3,.m-name,.market-name,.row-title,.sheet-title,.detail-section,
       </div>
       <p class="footer-tag" aria-hidden="true">sua compra do dia a dia</p>
       Preços de referência: Pão de Açúcar, consultado em 28/12/2026. Podem variar.<br>
-      Demonstração da V1. Os mercados são fictícios e os preços variam em torno da referência.
+      Demonstração para apresentar ao mercado. Os dados do mercado ficam salvos neste aparelho; na operação real, ficam no Supabase.
       <div><button class="footer-partner" data-action="go" data-view="parceiro">Sou um mercado</button></div>
     </footer>
   </div>
@@ -2267,7 +2364,8 @@ var state = {
   lista:{},
   orcamento:160, considerarDeslocamento:true, transporte:"carro",
   mercadoEscolhido:null, escolhasProduto:{},
-  ordemMercados:"perto", parceiroMercado:"familia", importPreview:null, editingId:null, overrides:{},
+  ordemMercados:"perto", parceiroMercado:null, parceiroAuthMode:"criar", parceiroMetodo:"manual",
+  importPreview:null, editingId:null, confirmDeleteId:null, fotoTemp:null, overrides:{},
   /* Localização real (só nesta sessão): status idle, asking, granted,
      denied, error ou unsupported. Sem posição, vale o bairro de exemplo. */
   geo:{status:"idle", temPosicao:false, lat:null, lon:null, bairro:"", cidade:"", uf:"",
@@ -2283,6 +2381,154 @@ var TRANSPORTE = {
   "onibus":{nome:"Ônibus (ida e volta)", custoKm:0, fixo:10.00},
   "app":{nome:"Carro por aplicativo", custoKm:2.40, fixo:0}
 };
+
+/* ================= Demonstração para o gerente (GitHub Pages) =================
+   Arquivo único: o acesso de cada mercado, os produtos que ele publica
+   e a solicitação de conexão ficam salvos NESTE aparelho (localStorage),
+   separados por mercado. Na operação real, os mesmos dados vão para o
+   Supabase, com login de verdade para cada mercado. */
+var DEMO_KEY = "marketmate-demo-v1";
+function carregarDemoDB(){
+  try {
+    var raw = window.localStorage.getItem(DEMO_KEY);
+    if (raw){
+      var d = JSON.parse(raw);
+      if (d && Array.isArray(d.accounts)){
+        d.offers = d.offers || {};
+        d.customProducts = d.customProducts || [];
+        d.fotosProduto = d.fotosProduto || {};
+        return d;
+      }
+    }
+  } catch (e) {}
+  return {accounts:[], sessionId:null, offers:{}, customProducts:[], fotosProduto:{}};
+}
+var demoDB = carregarDemoDB();
+var demoSalvarFalhou = false;
+function salvarDemoDB(){
+  try {
+    window.localStorage.setItem(DEMO_KEY, JSON.stringify(demoDB));
+    demoSalvarFalhou = false;
+    return true;
+  } catch (e) {
+    if (!demoSalvarFalhou){
+      demoSalvarFalhou = true;
+      setTimeout(function(){
+        toast("Não consegui salvar neste aparelho. Libere espaço ou tente uma foto menor.");
+      }, 60);
+    }
+    return false;
+  }
+}
+function hashSenha(senha){
+  /* Só para a demonstração local não guardar a senha em texto puro.
+     Na operação real quem cuida disso é o Supabase Auth. */
+  var h1 = 0x811c9dc5, h2 = 5381, s = "marketmate-demo::" + String(senha);
+  for (var i = 0; i < s.length; i++){
+    h1 ^= s.charCodeAt(i); h1 = Math.imul(h1, 0x01000193) >>> 0;
+    h2 = ((h2 * 33) ^ s.charCodeAt(i)) >>> 0;
+  }
+  return h1.toString(36) + "-" + h2.toString(36);
+}
+function contaAtual(){
+  return demoDB.accounts.filter(function(a){ return a.id === demoDB.sessionId; })[0] || null;
+}
+function iniciaisDe(nome){
+  var partes = String(nome || "M").trim().split(/\s+/).filter(Boolean);
+  if (!partes.length) return "M";
+  if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+  return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+}
+function distanciasDaConta(conta){
+  var dist = {};
+  BAIRROS.forEach(function(b, i){
+    if (conta.bairroId && b.id === conta.bairroId) dist[b.id] = 0.8;
+    else if (!conta.bairroId) dist[b.id] = 1.5;
+    else {
+      var idxConta = BAIRROS.map(function(x){ return x.id; }).indexOf(conta.bairroId);
+      dist[b.id] = Math.round((0.8 + Math.abs(i - idxConta) * 1.7) * 10) / 10;
+    }
+  });
+  return dist;
+}
+function registrarMercadoDaConta(conta){
+  var existente = mercado(conta.mercadoId);
+  var dados = {
+    id: conta.mercadoId, nome: conta.nome, tipo: conta.tipo || "Supermercado de bairro",
+    avaliacao: null, cor: "#FF6600", iniciais: iniciaisDe(conta.nome),
+    horario: conta.horario || "Horário a confirmar com o mercado",
+    dist: distanciasDaConta(conta), fator: 1, real: true, accountId: conta.id,
+    bairroNome: conta.bairroNome || "", cidade: conta.cidade || "São Paulo",
+    slogan: "Catálogo publicado pelo próprio mercado."
+  };
+  if (existente){
+    Object.keys(dados).forEach(function(k){ existente[k] = dados[k]; });
+    return existente;
+  }
+  MERCADOS.push(dados);
+  return dados;
+}
+function aplicarDadosSalvos(){
+  /* Identificador de conta precisa ser único: sem isso, sair e entrar
+     com outro mercado cairia sempre no primeiro. Corrige também
+     dados já salvos com identificador repetido. */
+  var idsVistos = {};
+  demoDB.accounts.forEach(function(conta){
+    if (idsVistos[conta.id]){
+      var novoId = conta.id + "-2", seq = 2;
+      while (idsVistos[novoId]){ seq++; novoId = conta.id + "-" + seq; }
+      Object.keys(demoDB.offers).forEach(function(chave){
+        var ov = demoDB.offers[chave];
+        if (ov && ov.accountId === conta.id && chave.indexOf(conta.mercadoId + "|") === 0)
+          ov.accountId = novoId;
+      });
+      conta.id = novoId;
+    }
+    idsVistos[conta.id] = true;
+  });
+  demoDB.accounts.forEach(registrarMercadoDaConta);
+  demoDB.customProducts.forEach(function(p){
+    if (!produto(p.id)) PRODUTOS.push(p);
+  });
+  Object.keys(demoDB.fotosProduto).forEach(function(id){
+    var p = produto(id);
+    if (p) p.fotoData = demoDB.fotosProduto[id];
+  });
+  state.overrides = demoDB.offers;
+  var conta = contaAtual();
+  state.parceiroMercado = conta ? conta.mercadoId : null;
+}
+function tocarConta(conta){
+  if (conta) conta.ultimaAtualizacao = new Date().toISOString();
+  demoDB.offers = state.overrides;
+  salvarDemoDB();
+}
+function formatarDataHora(iso){
+  if (!iso) return "ainda não houve atualização";
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return "ainda não houve atualização";
+  var hoje = new Date();
+  var mesmoDia = d.getDate() === hoje.getDate() && d.getMonth() === hoje.getMonth()
+    && d.getFullYear() === hoje.getFullYear();
+  var hora = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+  if (mesmoDia) return "hoje às " + hora;
+  return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2)
+    + "/" + d.getFullYear() + " às " + hora;
+}
+function ofertasDaConta(conta){
+  if (!conta) return [];
+  var m = mercado(conta.mercadoId);
+  if (!m) return [];
+  return Object.keys(state.overrides).map(function(chave){
+    var ov = state.overrides[chave];
+    if (!ov || ov.accountId !== conta.id) return null;
+    var p = produto(chave.split("|").slice(1).join("|"));
+    if (!p) return null;
+    return {produto:p, oferta:oferta(p, m), registro:ov};
+  }).filter(function(x){ return !!x && !!x.oferta; });
+}
+aplicarDadosSalvos();
+
 
 /* ================= Utilidades ================= */
 var fmt = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
@@ -2310,7 +2556,8 @@ function rotuloLugar(){
 }
 function distancia(m){
   if (geoTemPosicao() && state.geoMercados[m.id]) return state.geoMercados[m.id].distancia;
-  return m.dist[state.bairro];
+  var d = m.dist ? m.dist[state.bairro] : null;
+  return (d == null ? 1.5 : d);
 }
 
 /* ================= Localização real =================
@@ -2338,7 +2585,7 @@ function posicionarMercados(lat, lon){
   var cosLat = Math.max(0.2, Math.cos(lat*Math.PI/180));
   state.geoMercados = {};
   MERCADOS.forEach(function(m){
-    var d = GEO_DESLOCAMENTOS[m.id] || {base:2.5, rumo:0};
+    var d = GEO_DESLOCAMENTOS[m.id] || {base:(m.dist && m.dist[state.bairro]) || 1.5, rumo:(seedDe(m.id) % 360)};
     var s = seedDe(grade + "@" + m.id);
     var fator = 0.88 + (s % 25)/100;                 /* 0,88 a 1,12 */
     var rumo = (d.rumo + ((s >> 3) % 51) - 25) * Math.PI/180;
@@ -2536,8 +2783,26 @@ function mercadosNoRaio(){
 function seedDe(str){ var h=0; for(var i=0;i<str.length;i++){ h=(h*31 + str.charCodeAt(i))>>>0; } return h; }
 function arred(v){ return Math.round(v*100)/100; }
 
-/* Oferta fictícia e determinística de um produto em um mercado */
+/* Oferta de um produto em um mercado.
+   Mercado de verdade (criado na área do mercado) só vende o que ele
+   publicou; produto publicado por um mercado só existe nele (ou nos
+   outros mercados que também publicarem o mesmo produto).
+   Os mercados de demonstração geram preços em torno da referência. */
 function oferta(p, m){
+  var ovReal = state.overrides[m.id+"|"+p.id];
+  if (ovReal){
+    return {produto:p, mercado:m, preco:ovReal.preco,
+      precoAntigo:(ovReal.precoAntigo == null ? null : ovReal.precoAntigo),
+      clube:(ovReal.clube == null ? null : ovReal.clube),
+      condicao:ovReal.condicao || null, estoque:ovReal.estoque || "disponivel",
+      validade:ovReal.validade || "válido até 03/01",
+      atualizado:ovReal.atualizadoEm
+        ? "atualizado pelo mercado " + formatarDataHora(ovReal.atualizadoEm)
+        : "atualizado agora pelo mercado",
+      patrocinado:!!ovReal.patrocinado,
+      codigoBarras:ovReal.codigoBarras || p.codigoBarras || "", real:true};
+  }
+  if (m.real || p.real) return null;
   var s = seedDe(p.id+"@"+m.id);
   var variacao = ((s % 9) - 4) / 100; /* -4% a +4% */
   var preco = arred(p.base * m.fator * (1 + variacao));
@@ -2572,6 +2837,7 @@ function oferta(p, m){
 }
 function ofertasDoProduto(p){
   return mercadosNoRaio().map(function(m){return oferta(p,m);})
+    .filter(function(o){return !!o;})
     .sort(function(a,b){
       if ((a.estoque==="acabou") !== (b.estoque==="acabou")) return a.estoque==="acabou" ? 1 : -1;
       return a.preco - b.preco;
@@ -2604,7 +2870,7 @@ function cesta(m){
   var itens = itensLista(), total = 0, faltando = [], linhas = [];
   itens.forEach(function(i){
     var o = oferta(i.produto, m);
-    if (o.estoque === "acabou"){ faltando.push(i.produto); linhas.push({item:i, oferta:o, subtotal:null}); }
+    if (!o || o.estoque === "acabou"){ faltando.push(i.produto); linhas.push({item:i, oferta:o, subtotal:null}); }
     else { var sub = arred(o.preco * i.qtd); total += sub; linhas.push({item:i, oferta:o, subtotal:sub}); }
   });
   var t = TRANSPORTE[state.transporte];
@@ -2638,7 +2904,7 @@ function escolhasDaLista(){
   return itensLista().map(function(i){
     var m = mercadoEscolhidoParaProduto(i.produto);
     return m ? {item:i, mercado:m, oferta:oferta(i.produto, m)} : null;
-  }).filter(function(x){ return !!x; });
+  }).filter(function(x){ return !!x && !!x.oferta; });
 }
 function escolhasNoMercado(m){
   return escolhasDaLista().filter(function(x){ return x.mercado.id === m.id; });
@@ -2799,6 +3065,7 @@ var FOTO_CAT = {"Mercearia":"arroz-mesa","Bebidas":"suco","Frios e laticínios":
 var FOTO_MERCADO = {"boa-praca":"mercado-1","vale-verde":"mercado-2","familia":"mercado-3",
   "central":"mercado-4","hiper-sul":"mercado-5"};
 function fotoProduto(p){
+  if (p.fotoData) return p.fotoData;
   if (p.id && p.id.indexOf("parceiro-") !== 0) return fotoSrc(p.id);
   /* Produto cadastrado/importado pelo mercado: usa a foto do mesmo
      produto (nome + marca) já existente no catálogo, se houver. */
@@ -2820,6 +3087,9 @@ function fotoProduto(p){
   return fotoSrc(FOTO_CAT[p.cat]||"arroz-mesa");
 }
 function fotoMercado(m, cls){
+  if (m.real)
+    return '<span class="m-foto m-iniciais'+(cls?' '+cls:'')+'" aria-hidden="true">'
+      + esc(m.iniciais || iniciaisDe(m.nome)) + '</span>';
   return '<img class="m-foto'+(cls?' '+cls:'')+'" src="'+fotoSrc(FOTO_MERCADO[m.id]||"mercado-1")
     +'" alt="" loading="lazy">';
 }
@@ -2842,11 +3112,12 @@ function stepper(p){
 
 function cardProduto(o, mostrarMercado){
   var p = o.produto, est = estoqueInfo(o.estoque), escolha = ofertaEscolhida(p);
+  var temDestaque = o.patrocinado || ofertasDoProduto(p).some(function(x){ return x.patrocinado; });
   var desconto = o.precoAntigo ? Math.round((1 - o.preco/o.precoAntigo)*100) : 0;
   return '<article class="p-card">'
     + '<button class="p-photo" data-action="detail" data-id="'+p.id+'" aria-label="Ver preços de '+esc(p.nome)+' nos mercados perto de você" aria-haspopup="dialog">'
     +   '<span class="p-tile" style="display:block"><img src="'+fotoProduto(p)+'" alt="Foto de '+esc(p.nome)+'" loading="lazy"></span>'
-    +   (o.patrocinado ? '<span class="sponsored-tag" style="position:absolute;top:9px;left:9px;z-index:2">Patrocinado</span>' : '')
+    +   (temDestaque ? '<span class="sponsored-tag" style="position:absolute;top:9px;left:9px;z-index:2">Patrocinado</span>' : '')
     +   (desconto ? '<span class="discount">-'+desconto+'%</span>' : '')
     + '</button>'
     + '<h3>'+esc(p.nome)+'</h3>'
@@ -2869,7 +3140,8 @@ function tipoCurto(m){
   return "Mercado";
 }
 function notaMercado(m){
-  return (m.avaliacao||4.8).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1});
+  if (!m.avaliacao) return "novo";
+  return m.avaliacao.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1});
 }
 /* Linha simples de mercado: foto redonda, nome, avaliacao, distancia,
    total da lista da pessoa e quantos itens estao mais baratos ali. */
@@ -2884,6 +3156,8 @@ function linhaMercado(m, c, opcoes){
   else if (nEscolhas) badges += '<span class="badge badge-chosen">'+checkIcon()+'Sua escolha para '
     + nEscolhas + (nEscolhas===1 ? ' produto' : ' produtos') + '</span>';
   if (m.patrocinado) badges += '<span class="sponsored-tag">Patrocinado</span>';
+  if (m.real) badges += '<span class="badge badge-real">'
+    + (contaAtual() && contaAtual().mercadoId === m.id ? 'Seu mercado' : 'Mercado parceiro') + '</span>';
   var totalLinha = '';
   if (v.total){
     totalLinha = '<span class="m-total">Sua lista <b>'+money(c.custoTotal)+'</b>'
@@ -2894,7 +3168,10 @@ function linhaMercado(m, c, opcoes){
   }
   return fotoMercado(m)
     + '<span class="m-main"><span class="m-name">'+esc(m.nome)+badges+'</span>'
-    + '<span class="m-meta"><span class="star" aria-hidden="true">★</span> <span class="nota">'+notaMercado(m)+'</span>'
+    + '<span class="m-meta">'
+    + (m.avaliacao
+        ? '<span class="star" aria-hidden="true">★</span> <span class="nota">'+notaMercado(m)+'</span>'
+        : '<span class="nota">Novo por aqui</span>')
     + ' · '+tipoCurto(m)+' · '+km(distancia(m))+'</span>'
     + totalLinha + '</span>'
     + '<span class="m-side">'
@@ -2983,7 +3260,21 @@ function carrosselInicio(){
       + '<div class="ad-slide-body"><span class="sponsored-tag">Patrocinado</span>'
       + '<h3>'+esc(p.nome)+' '+esc(p.marca)+'</h3>'
       + '<p>'+esc(p.tamanho)+' por <b>'+money(o.preco)+'</b> no '+esc(mm.nome)+' ('+km(distancia(mm))+').</p>'
-      + '<button class="btn btn-primary" data-action="add" data-id="'+p.id+'">Adicionar à lista</button></div></article>');
+      + '<button class="btn btn-primary" data-action="add" data-id="'+p.id+'" data-market="'+mm.id+'">Adicionar à lista</button></div></article>');
+  });
+  Object.keys(state.overrides).forEach(function(chave){
+    var ov = state.overrides[chave];
+    if (!ov || !ov.patrocinado || !ov.accountId) return;
+    var partes = chave.split("|");
+    var mm2 = mercado(partes[0]), pp = produto(partes.slice(1).join("|"));
+    if (!mm2 || !pp || distancia(mm2) > state.raio) return;
+    var oo = oferta(pp, mm2);
+    if (!oo || oo.estoque === "acabou") return;
+    slides.push('<article class="ad-slide produto"><img src="'+fotoProduto(pp)+'" alt="Foto de '+esc(pp.nome)+'" loading="lazy">'
+      + '<div class="ad-slide-body"><span class="sponsored-tag">Patrocinado</span>'
+      + '<h3>'+esc(pp.nome)+' '+esc(pp.marca)+'</h3>'
+      + '<p>'+esc(pp.tamanho)+' por <b>'+money(oo.preco)+'</b> no '+esc(mm2.nome)+' ('+km(distancia(mm2))+').</p>'
+      + '<button class="btn btn-primary" data-action="add" data-id="'+pp.id+'" data-market="'+mm2.id+'">Adicionar à lista</button></div></article>');
   });
   if (!slides.length) return '';
   return sectionHead('Ofertas para você', 'Publicidade de mercados e fabricantes.')
@@ -3033,13 +3324,17 @@ function viewMercadoEscolhido(){
     + '<div class="card empty"><h3>Nenhum mercado neste raio</h3><p>Aumente o raio de busca para ver mercados próximos.</p></div>';
   var c = cesta(m), itens = itensLista(), s70 = sugestao70();
   var html = '<section class="chosen-head" aria-label="Mercado escolhido">'
-    + '<img src="'+fotoSrc(FOTO_MERCADO[m.id]||"mercado-1")+'" alt="Foto do '+esc(m.nome)+'">'
+    + (m.real
+        ? '<div class="chosen-iniciais" aria-hidden="true">'+esc(m.iniciais || iniciaisDe(m.nome))+'</div>'
+        : '<img src="'+fotoSrc(FOTO_MERCADO[m.id]||"mercado-1")+'" alt="Foto do '+esc(m.nome)+'">')
     + '<div class="chosen-head-body"><h2>'+esc(m.nome)+'</h2>'
     + (state.mercadoEscolhido === m.id
         ? '<div style="margin:6px 0 2px"><span class="badge badge-chosen">'+checkIcon()+'Sua escolha</span></div>' : '')
     + '<p>'+esc(m.tipo)+' · ◷ '+km(distancia(m))+' de '+esc(bairroAtual().nome)
     + (m.patrocinado ? ' <span class="sponsored-tag">Patrocinado</span>' : '')
-    + '<br><span class="star" aria-hidden="true" style="color:var(--brand);font-weight:700">★</span> '+notaMercado(m)+' · '+esc(m.horario)+'</p></div></section>';
+    + '<br>'+(m.avaliacao
+        ? '<span class="star" aria-hidden="true" style="color:var(--brand);font-weight:700">★</span> '+notaMercado(m)
+        : 'Novo por aqui')+' · '+esc(m.horario)+'</p></div></section>';
   if (!itens.length){
     return html + '<div class="card empty" style="margin-top:16px">'
       + '<img class="empty-foto" src="'+fotoSrc("banana")+'" alt="">'
@@ -3056,7 +3351,7 @@ function viewMercadoEscolhido(){
         return '<div class="list-item">'+tile(p)
           + '<div class="info"><h3>'+esc(p.nome)+'</h3>'
           + '<div class="sub">'+esc(p.marca)+' · '+esc(p.tamanho)+'<br>'
-          + (l.subtotal === null ? '<span style="color:var(--red);font-weight:600">Acabou neste mercado</span>'
+          + (l.subtotal === null ? '<span style="color:var(--red);font-weight:600">'+(o ? 'Acabou neste mercado' : 'Não tem neste mercado')+'</span>'
               : money(o.preco)+' cada · '+porUnidade(p,o.preco))
           + (escolha && escolha.id === m.id
               ? '<br><span class="chosen-line">'+checkIcon()+'<span>Você escolheu este mercado para este produto</span></span>'
@@ -3104,7 +3399,7 @@ function viewInicio(){
     var economia = pior ? pior.custoTotal - rec.custoTotal : 0;
     html += sectionHead('Minha lista', itensTexto())
       + '<section class="best-card" aria-label="Melhor opção para sua lista">'
-      + '<img class="hero-foto" src="'+fotoSrc(FOTO_MERCADO[rec.mercado.id]||"mercado-1")+'" alt="">'
+      + (rec.mercado.real ? '' : '<img class="hero-foto" src="'+fotoSrc(FOTO_MERCADO[rec.mercado.id]||"mercado-1")+'" alt="">')
       + '<div class="best-label">'+checkIcon()+' Mais barato aqui</div>'
       + '<h2>'+esc(rec.mercado.nome)+'</h2>'
       + '<div class="market-meta">◷ '+km(rec.distancia)+' de você'
@@ -3214,7 +3509,7 @@ function produtosFiltrados(){
   var q = semAcento(state.busca.trim());
   return PRODUTOS.filter(function(p){
     if (state.categoria!=="Todas" && p.cat!==state.categoria) return false;
-    if (q && semAcento(p.nome+" "+p.marca+" "+p.cat+" "+p.tamanho).indexOf(q)===-1) return false;
+    if (q && semAcento(p.nome+" "+p.marca+" "+p.cat+" "+p.tamanho+" "+(p.codigoBarras||"")).indexOf(q)===-1) return false;
     return true;
   });
 }
@@ -3268,7 +3563,7 @@ function viewLista(){
     var oGeral = escolhaGeral ? oferta(p, escolhaGeral) : null;
     var oRec = rec ? oferta(p, rec.mercado) : null;
     var melhor = melhorOferta(p);
-    var precoUso = escolha || oGeral || ((oRec && oRec.estoque!=="acabou") ? oRec : melhor);
+    var precoUso = escolha || (escolhaGeral ? oGeral : ((oRec && oRec.estoque!=="acabou") ? oRec : melhor));
     var semEstoque = !precoUso || precoUso.estoque === "acabou";
     var sub = semEstoque ? null : precoUso.preco * i.qtd;
     /* Quem já escolheu o mercado não recebe empurrão para trocar o item. */
@@ -3285,7 +3580,8 @@ function viewLista(){
               ? (semEstoque
                   ? '<br><span style="color:var(--red);font-weight:600">Acabou no '+esc(precoUso.mercado.nome)+'</span>'
                   : '<br>'+money(precoUso.preco)+' no '+esc(precoUso.mercado.nome)+' · '+porUnidade(p,precoUso.preco))
-              : '<br>Sem estoque nos mercados do raio'))
+              : (escolhaGeral ? '<br><span style="color:var(--red);font-weight:600">Não tem no '+esc(escolhaGeral.nome)+'</span>'
+                               : '<br>Sem estoque nos mercados do raio')))
       + (melhor && precoUso && melhor.mercado.id!==precoUso.mercado.id && melhor.preco < precoUso.preco
           ? '<br><span class="cheaper-hint">Menor preço: '+money(melhor.preco)+' no '+esc(melhor.mercado.nome)+' (só para você saber)</span>' : '')
       + '</div>'
@@ -3408,7 +3704,7 @@ function viewComparar(){
     + '.</p>';
 
   if (rec){
-    html += '<section class="reco"><img class="hero-foto" src="'+fotoSrc(FOTO_MERCADO[rec.mercado.id]||"mercado-1")+'" alt=""><div class="best-label">'+checkIcon()+' Mais barato aqui</div>'
+    html += '<section class="reco">'+(rec.mercado.real ? '' : '<img class="hero-foto" src="'+fotoSrc(FOTO_MERCADO[rec.mercado.id]||"mercado-1")+'" alt="">')+'<div class="best-label">'+checkIcon()+' Mais barato aqui</div>'
       + '<h2>'+esc(rec.mercado.nome)+'</h2>'
       + '<p>'+(rec.faltando.length
           ? 'É a melhor opção no raio escolhido, mas faltam '+rec.faltando.length+' itens da sua lista neste mercado.'
@@ -3467,13 +3763,15 @@ function viewComparar(){
       + '<details><summary>Preço de cada item <span style="margin-left:auto;display:inline-flex">'+chevron()+'</span></summary>'
       + '<table class="breakdown"><tbody>'
       + c.linhas.map(function(l){
-          var o = l.oferta, est = estoqueInfo(o.estoque);
+          var o = l.oferta, est = o ? estoqueInfo(o.estoque) : null;
           var escolhaItem = mercadoEscolhidoParaProduto(l.item.produto);
           return '<tr><td>'+thumbProduto(l.item.produto)+'<b>'+esc(l.item.produto.nome)+'</b> × '+l.item.qtd
             + '<br><span class="muted small">'+esc(l.item.produto.marca)+' · '+esc(l.item.produto.tamanho)
-            + ' · '+porUnidade(l.item.produto,o.preco)
-            + (o.clube ? ' · clube '+money(o.clube) : '')
-            + ' · '+est.txt.toLowerCase()+' · '+o.atualizado
+            + (o
+                ? ' · '+porUnidade(l.item.produto,o.preco)
+                  + (o.clube ? ' · clube '+money(o.clube) : '')
+                  + ' · '+est.txt.toLowerCase()+' · '+o.atualizado
+                : ' · não tem neste mercado')
             + (escolhaItem && escolhaItem.id === m.id ? ' · você escolheu este mercado para este produto' : '')
             + '</span></td>'
             + '<td>'+(l.subtotal===null ? '—' : money(l.subtotal))+'</td></tr>';
@@ -3506,7 +3804,7 @@ function viewComparar(){
 }
 
 /* ================= Área do mercado (parceiro) ================= */
-var COLUNAS_PLANILHA = ["nome","marca","categoria","tamanho","quantidade","unidade","preco","preco_clube","preco_antigo","validade","disponibilidade","condicao","destaque"];
+var COLUNAS_PLANILHA = ["codigo_barras","nome","marca","categoria","tamanho","quantidade","unidade","preco","preco_clube","preco_antigo","validade","disponibilidade","condicao","destaque"];
 function slug(txt){
   return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
     .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "produto";
@@ -3531,19 +3829,46 @@ function validarLinhaImportacao(r){
   if (!r.nome) erros.push("Falta o nome do produto. Escreva o nome na coluna “nome”.");
   if (r.preco == null || r.preco <= 0) erros.push("Preço vazio ou inválido. Use só números, por exemplo 22,99.");
   if (r.quantidade == null || r.quantidade <= 0) erros.push("Quantidade vazia ou inválida. Informe quanto vem na embalagem, por exemplo 5 para um pacote de 5 kg.");
+  if (r.clube != null && r.preco != null && r.clube >= r.preco) erros.push("Preço de clube precisa ser menor que o preço comum.");
+  if (r.precoAntigo != null && r.preco != null && r.precoAntigo <= r.preco) erros.push("Preço antes da promoção precisa ser maior que o preço atual.");
+  if (r.codigoBarras && !/^\d{8,14}$/.test(r.codigoBarras)) erros.push("Código de barras inválido. Use só os números do código, ou deixe vazio.");
   return erros;
 }
+function dividirLinhaCSV(linha, delim){
+  var celulas = [], atual = "", dentroAspas = false;
+  for (var i = 0; i < linha.length; i++){
+    var ch = linha[i];
+    if (dentroAspas){
+      if (ch === '"'){
+        if (linha[i + 1] === '"'){ atual += '"'; i++; }
+        else dentroAspas = false;
+      } else atual += ch;
+    } else if (ch === '"') dentroAspas = true;
+    else if (ch === delim){ celulas.push(atual); atual = ""; }
+    else atual += ch;
+  }
+  celulas.push(atual);
+  return celulas;
+}
 function parsePlanilha(texto){
-  var linhas = texto.split(/\r?\n/).filter(function(l){return l.trim();});
+  var limpo = String(texto || "").replace(/^\uFEFF/, "");
+  var linhas = limpo.split(/\r?\n/).filter(function(l){return l.trim();});
   if (linhas.length < 2) return [];
   var delim = linhas[0].indexOf(";") > -1 ? ";" : ",";
-  var cab = linhas[0].split(delim).map(function(c){return slug(c).replace(/-/g,"_");});
+  var cab = dividirLinhaCSV(linhas[0], delim).map(function(c){
+    var nome = slug(c).replace(/-/g,"_");
+    if (nome === "codigo_de_barras" || nome === "ean" || nome === "gtin") nome = "codigo_barras";
+    if (nome === "preco_de_clube") nome = "preco_clube";
+    if (nome === "preco_antes_da_promocao" || nome === "preco_anterior") nome = "preco_antigo";
+    return nome;
+  });
   var vistos = {};
   return linhas.slice(1).map(function(l, idx){
-    var cel = l.split(delim), obj = {};
+    var cel = dividirLinhaCSV(l, delim), obj = {};
     cab.forEach(function(c,i){ obj[c] = (cel[i]||"").trim(); });
     var cat = CATEGORIAS.slice(1).filter(function(c){return slug(c)===slug(obj.categoria||"");})[0] || "Mercearia";
     var r = {
+      codigoBarras: (obj.codigo_barras || "").replace(/\D/g, ""),
       nome: obj.nome || "", marca: obj.marca || "Marca do mercado", categoria: cat,
       tamanho: obj.tamanho || "", quantidade: parsePreco(obj.quantidade),
       unidade: (obj.unidade || "un").trim(),
@@ -3552,144 +3877,550 @@ function parsePlanilha(texto){
       validade: obj.validade ? ("válido até " + obj.validade) : "válido até 03/01",
       estoque: normalizarEstoque(obj.disponibilidade),
       condicao: obj.condicao || null,
-      patrocinado: ["sim","s","true","1"].indexOf(slug(obj.destaque||"")) > -1
+      patrocinado: ["sim","s","true","1"].indexOf(slug(obj.destaque||"")) > -1,
+      origem: "planilha"
     };
     r.linha = idx + 2; /* linha 1 é o cabeçalho */
     r.erros = validarLinhaImportacao(r);
-    var chave = slug(r.nome)+"|"+slug(r.marca);
-    if (r.nome && vistos[chave]) r.erros.push("Produto repetido na planilha (já aparece na linha "+vistos[chave]+"). Deixe só uma linha dele.");
-    else if (r.nome) vistos[chave] = r.linha;
+    var chave = r.codigoBarras ? "ean|" + r.codigoBarras : slug(r.nome)+"|"+slug(r.marca);
+    if ((r.nome || r.codigoBarras) && vistos[chave]) r.erros.push("Produto repetido na planilha (já aparece na linha "+vistos[chave]+"). Deixe só uma linha dele.");
+    else if (r.nome || r.codigoBarras) vistos[chave] = r.linha;
     return r;
   });
 }
 var PLANILHA_EXEMPLO = [
   COLUNAS_PLANILHA.join(";"),
-  "Arroz branco tipo 1;Qualitá;Mercearia;Pacote 5 kg;5;kg;22,99;21,49;26,90;10/01;disponivel;Preço de clube: informe o CPF cadastrado no caixa.;sim",
-  "Leite integral UHT;Qualitá;Frios e laticínios;Caixa 1 L;1;L;4,79;4,49;;10/01;disponivel;;nao",
-  "Frango inteiro congelado;Sadia;Frios e laticínios;Preço por kg;1;kg;12,90;;15,90;08/01;poucas unidades;Oferta do encarte, sem quantidade mínima.;sim",
-  "Lava-roupas em pó;Omo;Limpeza;Pacote 800 g;0,8;kg;34,90;31,90;42,90;10/01;disponivel;;nao",
-  "Feijão carioca;Qualitá;Mercearia;Pacote 1 kg;1;kg;;;;10/01;disponivel;;nao"
+  "7891000100103;Arroz branco tipo 1;Qualitá;Mercearia;Pacote 5 kg;5;kg;22,99;21,49;26,90;10/01;disponivel;Preço de clube: informe o CPF cadastrado no caixa.;sim",
+  "7891000100202;Leite integral UHT;Qualitá;Frios e laticínios;Caixa 1 L;1;L;4,79;4,49;;10/01;disponivel;;nao",
+  ";Frango inteiro congelado;Sadia;Frios e laticínios;Preço por kg;1;kg;12,90;;15,90;08/01;poucas unidades;Oferta do encarte, sem quantidade mínima.;sim",
+  "7891000100301;Lava-roupas em pó;Omo;Limpeza;Pacote 800 g;0,8;kg;34,90;31,90;42,90;10/01;disponivel;;nao",
+  "7891000100400;Feijão carioca;Qualitá;Mercearia;Pacote 1 kg;1;kg;;;;10/01;disponivel;;nao"
 ].join("\n");
 
-function aplicarProdutoParceiro(mId, dados){
-  var existente = PRODUTOS.filter(function(p){
-    return slug(p.nome)===slug(dados.nome) && slug(p.marca)===slug(dados.marca);
-  })[0];
-  var p;
-  if (existente){ p = existente; }
-  else {
-    p = {id:"parceiro-"+slug(dados.nome)+"-"+slug(dados.marca)+"-"+Date.now().toString(36),
+function aplicarProdutoParceiro(mId, dados, conta, produtoForcadoId){
+  var p = produtoForcadoId ? produto(produtoForcadoId) : null;
+  if (!p && dados.codigoBarras){
+    p = PRODUTOS.filter(function(x){ return x.codigoBarras && x.codigoBarras === dados.codigoBarras; })[0] || null;
+  }
+  if (!p){
+    p = PRODUTOS.filter(function(x){
+      return slug(x.nome) === slug(dados.nome) && slug(x.marca) === slug(dados.marca)
+        && (!dados.tamanho || !x.tamanho || slug(x.tamanho) === slug(dados.tamanho));
+    })[0] || null;
+  }
+  if (!p){
+    p = {id:"parceiro-" + slug(dados.nome) + "-" + slug(dados.marca) + "-"
+           + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36),
          nome:dados.nome, marca:dados.marca, tamanho:dados.tamanho || "Unidade",
          cat:dados.categoria, base:dados.preco, qtd:dados.quantidade, un:dados.unidade,
-         grupo:slug(dados.nome)};
+         grupo:slug(dados.nome), real:true, mercadoId:mId,
+         codigoBarras:dados.codigoBarras || "", fotoData:dados.foto || null};
+    while (produto(p.id)) p.id = p.id + "x";
     PRODUTOS.push(p);
+    demoDB.customProducts.push(p);
+  } else if (p.real && p.mercadoId === mId){
+    /* Produto criado por este mercado: ele pode corrigir os dados. */
+    p.nome = dados.nome; p.marca = dados.marca; p.cat = dados.categoria;
+    p.tamanho = dados.tamanho || p.tamanho; p.qtd = dados.quantidade; p.un = dados.unidade;
+    p.base = dados.preco;
+    if (dados.codigoBarras) p.codigoBarras = dados.codigoBarras;
+    if (dados.foto) p.fotoData = dados.foto;
+    demoDB.customProducts = demoDB.customProducts.map(function(x){ return x.id === p.id ? p : x; });
+  } else {
+    if (dados.codigoBarras && !p.codigoBarras) p.codigoBarras = dados.codigoBarras;
+    if (dados.foto){
+      p.fotoData = dados.foto;
+      demoDB.fotosProduto[p.id] = dados.foto;
+    }
   }
-  state.overrides[mId+"|"+p.id] = {
+  state.overrides[mId + "|" + p.id] = {
     preco:dados.preco, clube:dados.clube, precoAntigo:dados.precoAntigo,
     condicao:dados.condicao, estoque:dados.estoque, validade:dados.validade,
-    patrocinado:dados.patrocinado
+    patrocinado:!!dados.patrocinado, codigoBarras:dados.codigoBarras || p.codigoBarras || "",
+    accountId:conta ? conta.id : null, origem:dados.origem || "manual",
+    atualizadoEm:new Date().toISOString()
   };
+  tocarConta(conta);
   return p;
 }
 
-function viewParceiro(){
-  var m = mercado(state.parceiroMercado);
-  var ofertas = PRODUTOS.map(function(p){return oferta(p,m);});
-  var emPromo = ofertas.filter(function(o){return o.precoAntigo;}).length;
-  var patrocinados = ofertas.filter(function(o){return o.patrocinado;}).length;
-  var semEstoque = ofertas.filter(function(o){return o.estoque==="acabou";}).length;
-  var editando = state.editingId ? produto(state.editingId) : null;
-  var ofertaEdit = editando ? oferta(editando, m) : null;
-
-  var html = '<section class="partner-banner"><div class="grow">'
-    + '<span class="partner-kicker">marketmate para mercados</span>'
-    + '<h1>Área do mercado parceiro</h1>'
-    + '<p>Esta é a área de quem vende: cadastro e importação de produtos e preços. Quem compra usa a loja, sem ver estas ferramentas.</p></div>'
-    + '<button class="btn partner-back" data-action="go" data-view="inicio">Voltar para a loja</button></section>'
-    + '<p class="small muted" style="margin:0 4px 14px">Cadastre por planilha ou um a um. As mudanças aparecem na hora no catálogo que o cliente vê.</p>'
-    + '<div class="grouped" style="margin-bottom:4px">'
-    + '<button class="group-row" data-action="open-market-sheet" data-destino="parceiro" aria-haspopup="dialog" aria-label="Trocar de mercado. Atual: '+esc(m.nome)+'">'
-    + fotoMercado(m,'sm')
-    + '<span class="row-main"><span class="row-title">'+esc(m.nome)+'</span>'
-    + '<span class="row-sub" style="display:block">Mercado que você está gerenciando</span></span>'
-    + '<span class="row-value">Trocar</span>'+chevron()+'</button></div>'
-    + '<p class="footnote" style="margin:8px 4px 0">Demonstração: sem login e sem salvar na nuvem ainda. Na versão real, cada mercado entra com sua conta.</p>'
-    + '<div class="stat-grid">'
-    + '<div class="stat-card"><b>'+ofertas.length+'</b><span>produtos no catálogo digital</span></div>'
-    + '<div class="stat-card"><b>'+emPromo+'</b><span>ofertas em promoção</span></div>'
-    + '<div class="stat-card"><b>'+patrocinados+'</b><span>destaques patrocinados ativos</span></div>'
-    + '<div class="stat-card"><b>'+semEstoque+'</b><span>itens marcados como acabou</span></div>'
+function demoNota(){
+  return '<p class="demo-note">Demonstração para apresentar ao mercado: o acesso e os produtos '
+    + 'ficam salvos <b>neste aparelho</b>. Na operação real, cada mercado entra com sua conta '
+    + 'e os dados ficam no Supabase, valendo para todos os clientes.</p>';
+}
+function partnerTopo(titulo, texto){
+  return '<section class="partner-top"><div class="grow">'
+    + '<span class="partner-kicker2">marketmate para mercados</span>'
+    + '<h1>' + titulo + '</h1><p>' + texto + '</p></div>'
+    + '<button class="btn btn-ghost btn-sm" data-action="go" data-view="inicio">Voltar para a loja</button></section>';
+}
+function campoTexto(id, rotulo, valor, placeholder, obrigatorio, tipo, dica){
+  return '<div class="field"><label for="' + id + '">' + rotulo + (obrigatorio ? ' *' : '') + '</label>'
+    + '<input id="' + id + '" type="' + (tipo || 'text') + '"' + (obrigatorio ? ' required' : '')
+    + ' value="' + esc(valor || '') + '" placeholder="' + esc(placeholder || '') + '"'
+    + (tipo === 'email' ? ' autocomplete="email" inputmode="email"' : '')
+    + (tipo === 'password' ? ' autocomplete="current-password"' : '') + '>'
+    + (dica ? '<div class="hint">' + dica + '</div>' : '') + '</div>';
+}
+function viewParceiroSemConta(){
+  var modo = state.parceiroAuthMode === "entrar" ? "entrar" : "criar";
+  var html = partnerTopo('Área do mercado',
+      'Crie o acesso do seu mercado ou entre com e-mail e senha. '
+      + 'Cada mercado vê e mexe só nos produtos dele.')
+    + '<section class="card demo-access"><h2>Entrar como gerente demo</h2>'
+    + '<p class="small muted" style="margin:0">Usuário de demonstração já pronto, como se você fosse '
+    + 'o gerente do mercado entrando. O Mercado Demonstração já vem com produtos, campanhas e descontos.</p>'
+    + '<div class="demo-cred"><span>E-mail</span> <b>demo@marketmate.com.br</b><br>'
+    + '<span>Senha</span> <b>demo123</b></div>'
+    + '<button class="btn btn-primary" data-action="partner-demo">Entrar como gerente demo</button>'
+    + '<button class="btn btn-ghost" data-action="fill-demo">Preencher e-mail e senha para entrar</button>'
+    + '<p class="footnote" style="margin:10px 0 0">Dentro da demonstração você cadastra produto na mão, '
+    + 'baixa a planilha modelo, sobe a planilha preenchida e vê o produto aparecer para o cliente. '
+    + 'Fica salvo neste aparelho.</p></section>'
+    + '<div class="segmented auth-switch" role="group" aria-label="Criar acesso ou entrar">'
+    + '<button class="' + (modo === "criar" ? "active" : "") + '" data-action="auth-mode" data-id="criar" aria-pressed="' + (modo === "criar") + '">Criar acesso</button>'
+    + '<button class="' + (modo === "entrar" ? "active" : "") + '" data-action="auth-mode" data-id="entrar" aria-pressed="' + (modo === "entrar") + '">Já tenho acesso</button>'
     + '</div>';
-
-  /* Importação */
-  html += '<div class="partner-grid"><section class="card"><h2>Importar por planilha</h2>'
+  if (modo === "criar"){
+    html += '<section class="card auth-card"><h2>Criar acesso do mercado</h2>'
+      + '<p class="small muted" style="margin:0">Leva menos de um minuto. Depois você já cadastra os produtos.</p>'
+      + '<form id="partner-auth-create"><div class="form-grid">'
+      + '<div class="field full"><label for="a-mercado">Nome do mercado *</label>'
+      + '<input id="a-mercado" required placeholder="Ex.: Mercado Boa Praça" autocomplete="organization"></div>'
+      + campoTexto('a-responsavel', 'Seu nome', '', 'Ex.: Maria Silva', true)
+      + campoTexto('a-email', 'E-mail de acesso', '', 'voce@mercado.com.br', true, 'email')
+      + '<div class="field"><label for="a-senha">Senha *</label>'
+      + '<input id="a-senha" type="password" required minlength="6" autocomplete="new-password" placeholder="Mínimo de 6 caracteres"></div>'
+      + '<div class="field"><label for="a-bairro">Bairro</label><select id="a-bairro">'
+      + BAIRROS.map(function(b){ return '<option value="' + b.id + '">' + esc(b.nome) + '</option>'; }).join('')
+      + '<option value="">Outro bairro</option></select></div>'
+      + campoTexto('a-bairro-outro', 'Outro bairro (se não estiver na lista)', '', 'Ex.: Campo Belo', false)
+      + campoTexto('a-cidade', 'Cidade', 'São Paulo', 'Ex.: São Paulo', false)
+      + '<div class="field"><label for="a-tipo">Tipo de mercado</label><select id="a-tipo">'
+      + ['Supermercado de bairro', 'Supermercado', 'Hipermercado', 'Atacarejo', 'Mercadinho']
+          .map(function(t){ return '<option>' + t + '</option>'; }).join('')
+      + '</select></div>'
+      + campoTexto('a-horario', 'Horário de funcionamento', '', 'Ex.: Seg a sáb, 7h às 22h', false)
+      + '</div><div class="form-error" id="auth-error" role="alert"></div>'
+      + '<div class="import-actions"><button class="btn btn-primary" type="submit" style="width:100%">Criar acesso e entrar</button></div>'
+      + '</form></section>';
+  } else {
+    html += '<section class="card auth-card"><h2>Entrar</h2>'
+      + '<p class="small muted" style="margin:0">Use o e-mail e a senha que você criou para o seu mercado.</p>'
+      + '<form id="partner-auth-login"><div class="form-grid">'
+      + '<div class="field full"><label for="l-email">E-mail *</label>'
+      + '<input id="l-email" type="email" required autocomplete="email" inputmode="email" placeholder="voce@mercado.com.br"></div>'
+      + '<div class="field full"><label for="l-senha">Senha *</label>'
+      + '<input id="l-senha" type="password" required autocomplete="current-password" placeholder="Sua senha"></div>'
+      + '</div><div class="form-error" id="auth-error" role="alert"></div>'
+      + '<div class="import-actions"><button class="btn btn-primary" type="submit" style="width:100%">Entrar na área do meu mercado</button></div>'
+      + '</form>';
+    if (demoDB.accounts.length){
+      html += '<p class="small muted" style="margin:18px 0 0">Mercados já criados neste aparelho. Toque para preencher o e-mail:</p>'
+        + '<div class="account-chip-row">'
+        + demoDB.accounts.map(function(a){
+            return '<button class="account-chip" data-action="fill-login" data-id="' + esc(a.email) + '">'
+              + esc(a.nome) + '</button>';
+          }).join('')
+        + '</div>';
+    }
+    html += '</section>';
+  }
+  html += '<section class="card" style="margin-top:14px"><h2 style="margin:0 0 6px;font-size:17px;color:var(--ferrugem)">Depois de entrar, você cadastra de 3 jeitos</h2>'
     + '<ol class="steps">'
-    + '<li><span class="step-num">1</span><span>Baixe o modelo e preencha no Excel ou Google Planilhas.</span></li>'
-    + '<li><span class="step-num">2</span><span>Envie o arquivo CSV aqui.</span></li>'
-    + '<li><span class="step-num">3</span><span>Confira a prévia. Se alguma linha tiver problema, explicamos o que corrigir.</span></li>'
-    + '</ol>'
-    + '<p class="small" style="margin:0"><b>Colunas do modelo:</b></p>'
-    + '<div class="columns-model">'+COLUNAS_PLANILHA.map(function(c){return '<code>'+c+'</code>';}).join('')+'</div>'
-    + '<p class="small muted">Obrigatórias: <b>nome</b>, <b>quantidade</b>, <b>unidade</b> e <b>preco</b>. As outras são opcionais.</p>'
-    + '<div class="import-actions">'
-    + '<label class="file-label">Enviar planilha<input type="file" id="import-file" accept=".csv,text/csv,text/plain" aria-label="Enviar planilha CSV"></label>'
-    + '<button class="btn btn-ghost" data-action="download-template">Baixar modelo</button>'
-    + '<button class="btn btn-ghost" data-action="sample-import">Ver um exemplo</button>'
-    + '</div><div id="import-area">'
-    + (state.importPreview ? previewImportacao() : '<p class="small muted" style="margin-top:16px">Nenhuma planilha enviada ainda. Toque em <b>Ver um exemplo</b> para conhecer a prévia.</p>')
-    + '</div></section>';
-
-  /* Cadastro manual */
-  html += '<section class="card"><h2>'+(editando ? 'Editar produto' : 'Cadastrar um produto')+'</h2>'
-    + '<p class="small muted">Para ajustes rápidos de preço, promoção ou disponibilidade no '+esc(m.nome)+'. Campos com * são obrigatórios.</p>'
-    + '<form id="partner-form"><div class="form-grid">'
-    + '<div class="field full"><label for="f-nome">Nome do produto *</label><input id="f-nome" required value="'+(editando?esc(editando.nome):'')+'" placeholder="Ex.: Arroz branco tipo 1"></div>'
-    + '<div class="field"><label for="f-marca">Marca</label><input id="f-marca" value="'+(editando?esc(editando.marca):'')+'" placeholder="Ex.: Qualitá"></div>'
-    + '<div class="field"><label for="f-categoria">Categoria</label><select id="f-categoria">'
-    + CATEGORIAS.slice(1).map(function(c){return '<option'+(editando&&editando.cat===c?' selected':'')+'>'+c+'</option>';}).join('')
-    + '</select></div>'
-    + '<div class="field"><label for="f-tamanho">Tamanho / embalagem</label><input id="f-tamanho" value="'+(editando?esc(editando.tamanho):'')+'" placeholder="Ex.: Pacote 5 kg"></div>'
-    + '<div class="field"><label for="f-quantidade">Quantidade na embalagem *</label><input id="f-quantidade" required inputmode="decimal" value="'+(editando?String(editando.qtd).replace(".",","):'')+'" placeholder="Ex.: 5"><div class="hint">Serve para mostrar o preço por kg, litro ou unidade.</div></div>'
-    + '<div class="field"><label for="f-unidade">Unidade</label><select id="f-unidade">'
-    + ["kg","L","un","rolo","g","ml"].map(function(u){return '<option'+(editando&&editando.un===u?' selected':'')+'>'+u+'</option>';}).join('')
-    + '</select></div>'
-    + '<div class="field"><label for="f-preco">Preço comum (R$) *</label><input id="f-preco" required inputmode="decimal" value="'+(ofertaEdit?String(ofertaEdit.preco).replace(".",","):'')+'" placeholder="Ex.: 22,99"></div>'
-    + '<div class="field"><label for="f-clube">Preço de clube (R$)</label><input id="f-clube" inputmode="decimal" value="'+(ofertaEdit&&ofertaEdit.clube?String(ofertaEdit.clube).replace(".",","):'')+'" placeholder="Opcional"></div>'
-    + '<div class="field"><label for="f-antigo">Preço antes da promoção (R$)</label><input id="f-antigo" inputmode="decimal" value="'+(ofertaEdit&&ofertaEdit.precoAntigo?String(ofertaEdit.precoAntigo).replace(".",","):'')+'" placeholder="Opcional, gera o selo de desconto"></div>'
-    + '<div class="field"><label for="f-validade">Validade da oferta</label><input id="f-validade" value="'+(ofertaEdit?esc(ofertaEdit.validade.replace("válido até ","")):'10/01')+'" placeholder="Ex.: 10/01"></div>'
-    + '<div class="field"><label for="f-estoque">Disponibilidade</label><select id="f-estoque">'
-    + [["disponivel","Disponível"],["poucas","Poucas unidades"],["acabou","Acabou"]].map(function(e){
-        return '<option value="'+e[0]+'"'+(ofertaEdit&&ofertaEdit.estoque===e[0]?' selected':'')+'>'+e[1]+'</option>';
-      }).join('')
-    + '</select></div>'
-    + '<div class="field full"><label for="f-condicao">Condições da promoção</label><input id="f-condicao" value="'+(ofertaEdit&&ofertaEdit.condicao?esc(ofertaEdit.condicao):'')+'" placeholder="Ex.: Preço de clube: informe o CPF cadastrado no caixa."></div>'
-    + '<label class="check-row full"><input type="checkbox" id="f-destaque" aria-label="Destaque patrocinado"'+(ofertaEdit&&ofertaEdit.patrocinado?' checked':'')+'>'
-    + '<span><b>Destaque patrocinado</b> — produto em evidência no catálogo e nas sugestões, sempre com selo de publicidade. Cobrança por período, sem alterar o ranking do menor preço.</span></label>'
-    + '</div>'
-    + '<div class="form-error" id="form-error" role="alert"></div>'
-    + '<div class="import-actions"><button class="btn btn-primary" type="submit">'+(editando?'Salvar':'Publicar no catálogo')+'</button>'
-    + (editando ? '<button class="btn btn-ghost" type="button" data-action="cancel-edit">Cancelar</button>' : '')
-    + '</div></form></section></div>';
-
-  /* Lista do catálogo do parceiro */
-  html += sectionHead('Produtos publicados', 'Toque em Editar para mudar preço, disponibilidade ou destaque.',
-      '<button class="link-btn" data-action="catalog" data-id="'+m.id+'">Ver como o cliente '+chevron()+'</button>')
-    + '<div class="card" style="padding-top:6px;padding-bottom:6px"><div class="partner-list">'
-    + ofertas.slice().sort(function(a,b){return a.produto.nome.localeCompare(b.produto.nome);}).map(function(o){
-        var p = o.produto, est = estoqueInfo(o.estoque);
-        return '<div class="partner-row">'+thumbProduto(p)+'<div class="grow"><h3>'+esc(p.nome)
-          + (o.patrocinado?' <span class="sponsored-tag">Patrocinado</span>':'')+'</h3>'
-          + '<div class="market-meta">'+esc(p.marca)+' · '+esc(p.tamanho)+' · '+esc(p.cat)
-          + '<br><span class="dot '+est.dot+'" style="display:inline-block;vertical-align:middle"></span> '+est.txt
-          + ' · oferta '+o.validade+' · '+o.atualizado+'</div></div>'
-          + '<div class="partner-price"><div class="price">'+money(o.preco)+'</div>'
-          + '<div class="per-unit">'+porUnidade(p,o.preco)+(o.clube?' · clube '+money(o.clube):'')+'</div></div>'
-          + '<button class="btn btn-ghost btn-sm" data-action="edit-product" data-id="'+p.id+'">Editar</button></div>';
-      }).join('')
-    + '</div></div>'
-    + '<p class="note-box">O mercado paga assinatura pelo catálogo e destaques por período (7, 15 ou 30 dias). Para o cliente, todo destaque aparece com o selo <b>Patrocinado</b>.</p>';
+    + '<li><span class="step-num">1</span><span><b>Manual:</b> um produto por vez, com código de barras, preço e foto.</span></li>'
+    + '<li><span class="step-num">2</span><span><b>Planilha modelo:</b> baixe pronta, só preencha e suba de volta.</span></li>'
+    + '<li><span class="step-num">3</span><span><b>Conectar sistema:</b> se o mercado já tem sistema, a gente puxa produtos e preços.</span></li>'
+    + '</ol><p class="small muted" style="margin:0">Produto publicado aparece na hora para o cliente: catálogo, busca, comparação e lista.</p></section>'
+    + demoNota();
   return html;
 }
+
+/* ===== Competitividade: produtos do mercado nas listas dos clientes =====
+   Conta uma entrada quando o produto entra na lista tendo um mercado como
+   destino: o mercado escolhido para o produto, o mercado escolhido para a
+   lista ou, sem escolha, o do menor preço mostrado ao cliente. Aumentar a
+   quantidade do mesmo item não conta de novo. Na demonstração o registro
+   fica salvo neste aparelho, junto da conta de cada mercado; na operação
+   real, vem de todos os clientes pelo Supabase. */
+function statsDaConta(conta){
+  if (!conta.listaStats || typeof conta.listaStats !== "object")
+    conta.listaStats = {total:0, totalProximos:0, menorPreco:0, semMenor:0,
+                        produtos:{}, ultimaEntradaEm:null, exemplo:false};
+  var st = conta.listaStats;
+  ["total", "totalProximos", "menorPreco", "semMenor"].forEach(function(k){
+    if (typeof st[k] !== "number" || isNaN(st[k]) || st[k] < 0) st[k] = 0;
+  });
+  if (!st.produtos || typeof st.produtos !== "object") st.produtos = {};
+  return st;
+}
+function semearStatsDemo(conta){
+  /* Números de exemplo do Mercado Demonstração, coerentes entre si:
+     o total é a soma por produto, menor preço + escolhido sem ser o
+     menor fecha com o total e a participação sai do total da região. */
+  if (!conta || !conta.demo) return;
+  var atual = statsDaConta(conta);
+  if (atual.exemplo) return;
+  var exemplos = [
+    {nome:"Arroz branco tipo 1", marca:"Qualitá", entradas:63},
+    {nome:"Leite integral UHT", marca:"Qualitá", entradas:57},
+    {nome:"Frango inteiro congelado", marca:"Sadia", entradas:42},
+    {nome:"Café especial da casa", marca:"Mercado Demonstração", entradas:24}
+  ];
+  var total = 0;
+  ofertasDaConta(conta).forEach(function(x){
+    var ex = exemplos.filter(function(e){
+      return slug(e.nome) === slug(x.produto.nome) && slug(e.marca) === slug(x.produto.marca);
+    })[0];
+    if (ex){
+      atual.produtos[x.produto.id] = (atual.produtos[x.produto.id] || 0) + ex.entradas;
+      total += ex.entradas;
+    }
+  });
+  if (!total) return;
+  var menorPreco = Math.round(total * 139 / 186);
+  atual.total += total;
+  atual.totalProximos += Math.round(total / 0.18);
+  atual.menorPreco += menorPreco;
+  atual.semMenor += total - menorPreco;
+  atual.exemplo = true;
+  salvarDemoDB();
+}
+function mercadoDestinoDaLista(p, mercadoExplicitoId){
+  var explicito = mercadoExplicitoId ? mercado(mercadoExplicitoId) : null;
+  if (explicito && oferta(p, explicito)) return explicito;
+  var escolha = mercadoEscolhidoParaProduto(p);
+  if (escolha && oferta(p, escolha)) return escolha;
+  var geral = mercado(state.mercadoEscolhido);
+  if (geral && oferta(p, geral)) return geral;
+  var melhor = melhorOferta(p);
+  return melhor ? melhor.mercado : null;
+}
+function registrarEntradaNaLista(p, mercadoDestino){
+  if (!p || !mercadoDestino || !demoDB.accounts.length) return;
+  var menor = ofertasDoProduto(p).filter(function(o){ return o.estoque !== "acabou"; })[0];
+  var oDestino = oferta(p, mercadoDestino);
+  var peloMenor = !!(oDestino && oDestino.estoque !== "acabou" && menor
+                     && oDestino.preco <= menor.preco + 0.001);
+  demoDB.accounts.forEach(function(conta){
+    var st = statsDaConta(conta);
+    st.totalProximos += 1;
+    if (conta.mercadoId === mercadoDestino.id){
+      st.total += 1;
+      st.produtos[p.id] = (st.produtos[p.id] || 0) + 1;
+      if (peloMenor) st.menorPreco += 1; else st.semMenor += 1;
+      st.ultimaEntradaEm = new Date().toISOString();
+    }
+  });
+  salvarDemoDB();
+}
+function pctTexto(parte, todo){
+  if (!todo) return "—";
+  return (parte / todo * 100).toLocaleString("pt-BR",
+    {minimumFractionDigits:1, maximumFractionDigits:1}) + "%";
+}
+function relatorioListasParceiro(conta, itens){
+  semearStatsDemo(conta);
+  var st = statsDaConta(conta);
+  var distintos = Object.keys(st.produtos).filter(function(id){ return st.produtos[id] > 0; }).length;
+  var naListaAtual = itensLista().filter(function(i){
+    var destino = mercadoDestinoDaLista(i.produto);
+    return destino && destino.id === conta.mercadoId;
+  }).length;
+  var totalListaAtual = itensLista().length;
+  var participacao = st.totalProximos ? st.total / st.totalProximos * 100 : 0;
+  var porProduto = itens.map(function(x){
+    return {produto:x.produto, entradas:st.produtos[x.produto.id] || 0};
+  }).sort(function(a, b){ return b.entradas - a.entradas; });
+  var maior = porProduto.length ? porProduto[0].entradas : 0;
+  var html = '<section class="card report-card list-report" aria-label="Seus produtos nas listas dos clientes">'
+    + '<h2>Seus produtos nas listas dos clientes</h2>'
+    + '<p class="list-sub">Quantas vezes um produto seu entrou na lista. '
+    + 'É aqui que dá para ver a competitividade com os mercados próximos '
+    + 'e quanto o seu preço está fazendo diferença.</p>'
+    + '<div class="list-total"><b>' + st.total + '</b>'
+    + '<span>' + (st.total === 1 ? 'vez um produto seu entrou' : 'vezes um produto seu entrou')
+    + ' na lista de um cliente</span></div>'
+    + '<div class="report-row"><span>Produtos diferentes escolhidos</span><b>'
+    + distintos + ' de ' + itens.length + ' publicados</b></div>'
+    + '<div class="report-row"><span>Sua participação nas listas da região</span><b>'
+    + pctTexto(st.total, st.totalProximos) + '</b></div>'
+    + '<div class="share-bar" role="img" aria-label="Participação de '
+    + pctTexto(st.total, st.totalProximos) + ' nas listas da região"><i style="width:'
+    + Math.min(100, participacao).toFixed(1) + '%"></i></div>'
+    + '<p class="list-note" style="margin-top:0">' + st.total + ' de ' + st.totalProximos
+    + ' entradas em listas nos mercados próximos.</p>'
+    + '<div class="report-row"><span>Entraram pelo menor preço</span><b>'
+    + st.menorPreco + (st.total ? ' (' + pctTexto(st.menorPreco, st.total) + ')' : '') + '</b></div>'
+    + '<div class="report-row"><span>Escolhidos mesmo sem ser o menor preço</span><b>'
+    + st.semMenor + (st.total ? ' (' + pctTexto(st.semMenor, st.total) + ')' : '') + '</b></div>'
+    + '<div class="report-row"><span>Na lista atual deste aparelho</span><b>'
+    + (totalListaAtual
+        ? naListaAtual + ' de ' + totalListaAtual + (totalListaAtual === 1 ? ' produto é seu' : ' produtos são seus')
+        : 'lista ainda vazia')
+    + '</b></div>';
+  if (porProduto.length){
+    html += '<h3 style="margin:16px 0 2px;font-size:15px;color:var(--ferrugem)">Entradas por produto</h3>'
+      + porProduto.map(function(x){
+          return '<div class="entry-row"><div class="entry-top"><span>'
+            + esc(x.produto.nome) + ' · ' + esc(x.produto.marca) + '</span><b>'
+            + (x.entradas ? x.entradas + (x.entradas === 1 ? ' entrada' : ' entradas') : 'ainda não entrou')
+            + '</b></div>'
+            + '<div class="entry-bar" aria-hidden="true"><i style="width:'
+            + (maior ? Math.round(x.entradas / maior * 100) : 0) + '%"></i></div></div>';
+        }).join('');
+  }
+  html += '<p class="list-note">'
+    + (st.exemplo
+        ? 'Números de exemplo da demonstração. Produto que você adicionar como cliente '
+          + 'soma aqui na hora, neste aparelho. '
+        : 'Contagem registrada neste aparelho. Na operação real, vem de todos os clientes. ')
+    + 'Conta quando o produto entra na lista com o seu mercado escolhido ou com o seu '
+    + 'preço como o menor entre os próximos. Aumentar a quantidade do mesmo item não conta de novo.</p>'
+    + '</section>';
+  return html;
+}
+
+function dashboardParceiro(conta, itens){
+  var comDesconto = itens.filter(function(x){
+    return (x.oferta.precoAntigo && x.oferta.precoAntigo > x.oferta.preco) || x.oferta.clube;
+  }).length;
+  var campanhas = itens.filter(function(x){ return x.oferta.patrocinado; }).length;
+  var acabados = itens.filter(function(x){ return x.oferta.estoque === "acabou"; }).length;
+  var poucas = itens.filter(function(x){ return x.oferta.estoque === "poucas"; }).length;
+  var disponiveis = itens.length - acabados;
+  var categorias = {};
+  itens.forEach(function(x){ categorias[x.produto.cat] = true; });
+  var porPlanilha = itens.filter(function(x){ return x.registro.origem === "planilha"; }).length;
+  var precoMedio = itens.length
+    ? itens.reduce(function(s, x){ return s + x.oferta.preco; }, 0) / itens.length : 0;
+  var html = relatorioListasParceiro(conta, itens)
+    + '<div class="stat-grid" aria-label="Resumo do seu mercado">'
+    + '<div class="stat-card"><b>' + itens.length + '</b><span>produtos publicados</span></div>'
+    + '<div class="stat-card"><b>' + comDesconto + '</b><span>com desconto ou preço de clube</span></div>'
+    + '<div class="stat-card"><b>' + campanhas + '</b><span>campanhas e destaques ativos</span></div>'
+    + '<div class="stat-card"><b>' + acabados + '</b><span>itens acabados</span></div>'
+    + '</div>'
+    + '<section class="card report-card" aria-label="Relatório básico">'
+    + '<h2 style="margin:0 0 4px;font-size:17px;color:var(--ferrugem)">Relatório</h2>'
+    + '<div class="report-row"><span>Última atualização</span><b>' + esc(formatarDataHora(conta.ultimaAtualizacao)) + '</b></div>'
+    + '<div class="report-row"><span>Disponíveis para o cliente</span><b>' + disponiveis + ' de ' + itens.length + '</b></div>'
+    + '<div class="report-row"><span>Poucas unidades</span><b>' + poucas + '</b></div>'
+    + '<div class="report-row"><span>Categorias com produtos</span><b>' + Object.keys(categorias).length + '</b></div>'
+    + '<div class="report-row"><span>Preço médio publicado</span><b>' + (itens.length ? money(precoMedio) : "—") + '</b></div>'
+    + '<div class="report-row"><span>Cadastrados por planilha</span><b>' + porPlanilha + '</b></div>'
+    + '<div class="report-row"><span>Conexão com sistema</span><b>'
+    + (conta.conexao ? esc(conta.conexao.status) : "não solicitada") + '</b></div>'
+    + '</section>';
+  return html;
+}
+
+function formManualParceiro(conta, m){
+  var editando = state.editingId ? produto(state.editingId) : null;
+  var ofertaEdit = editando ? oferta(editando, m) : null;
+  if (editando && !ofertaEdit){ editando = null; ofertaEdit = null; }
+  var codigo = ofertaEdit ? (ofertaEdit.codigoBarras || editando.codigoBarras || "") : "";
+  var fotoAtual = state.fotoTemp || (editando ? (editando.fotoData || "") : "");
+  return '<section class="card"><h2>' + (editando ? 'Editar produto' : 'Cadastrar um produto') + '</h2>'
+    + '<p class="small muted">Um por vez, direto no catálogo do ' + esc(m.nome) + '. Campos com * são obrigatórios.</p>'
+    + (editando && !editando.real
+        ? '<p class="small muted">Este produto já existe no catálogo geral. Você está ajustando o preço e as condições no seu mercado.</p>' : '')
+    + '<form id="partner-form"><div class="form-grid">'
+    + '<div class="field full"><label for="f-codigo">Código de barras</label>'
+    + '<div class="barcode-row"><input id="f-codigo" inputmode="numeric" autocomplete="off" value="' + esc(codigo) + '" placeholder="Ex.: 7891000100103">'
+    + '<button class="btn btn-ghost btn-sm" type="button" data-action="scan-barcode">Ler com a câmera</button></div>'
+    + '<div class="hint">Se tiver o código, o cliente também encontra o produto buscando por ele.</div></div>'
+    + '<div class="field full"><label for="f-nome">Nome do produto *</label><input id="f-nome" required value="'
+    + (editando ? esc(editando.nome) : '') + '" placeholder="Ex.: Arroz branco tipo 1"></div>'
+    + '<div class="field"><label for="f-marca">Marca</label><input id="f-marca" value="'
+    + (editando ? esc(editando.marca) : '') + '" placeholder="Ex.: Qualitá"></div>'
+    + '<div class="field"><label for="f-categoria">Categoria</label><select id="f-categoria">'
+    + CATEGORIAS.slice(1).map(function(c){
+        return '<option' + (editando && editando.cat === c ? ' selected' : '') + '>' + c + '</option>';
+      }).join('')
+    + '</select></div>'
+    + '<div class="field"><label for="f-tamanho">Tamanho / embalagem</label><input id="f-tamanho" value="'
+    + (editando ? esc(editando.tamanho) : '') + '" placeholder="Ex.: Pacote 5 kg"></div>'
+    + '<div class="field"><label for="f-quantidade">Quantidade na embalagem *</label>'
+    + '<input id="f-quantidade" required inputmode="decimal" value="'
+    + (editando ? String(editando.qtd).replace(".", ",") : '') + '" placeholder="Ex.: 5">'
+    + '<div class="hint">Serve para mostrar o preço por kg, litro ou unidade.</div></div>'
+    + '<div class="field"><label for="f-unidade">Unidade</label><select id="f-unidade">'
+    + ["kg", "L", "un", "rolo", "g", "ml"].map(function(u){
+        return '<option' + (editando && editando.un === u ? ' selected' : '') + '>' + u + '</option>';
+      }).join('')
+    + '</select></div>'
+    + '<div class="field"><label for="f-preco">Preço comum (R$) *</label>'
+    + '<input id="f-preco" required inputmode="decimal" value="'
+    + (ofertaEdit ? String(ofertaEdit.preco).replace(".", ",") : '') + '" placeholder="Ex.: 22,99"></div>'
+    + '<div class="field"><label for="f-clube">Preço de clube (R$)</label>'
+    + '<input id="f-clube" inputmode="decimal" value="'
+    + (ofertaEdit && ofertaEdit.clube ? String(ofertaEdit.clube).replace(".", ",") : '') + '" placeholder="Opcional"></div>'
+    + '<div class="field"><label for="f-antigo">Preço antes da promoção (R$)</label>'
+    + '<input id="f-antigo" inputmode="decimal" value="'
+    + (ofertaEdit && ofertaEdit.precoAntigo ? String(ofertaEdit.precoAntigo).replace(".", ",") : '')
+    + '" placeholder="Opcional, gera o selo de desconto"></div>'
+    + '<div class="field"><label for="f-validade">Validade da oferta</label>'
+    + '<input id="f-validade" value="'
+    + (ofertaEdit ? esc(ofertaEdit.validade.replace("válido até ", "")) : '10/01')
+    + '" placeholder="Ex.: 10/01"></div>'
+    + '<div class="field"><label for="f-estoque">Disponibilidade</label><select id="f-estoque">'
+    + [["disponivel", "Disponível"], ["poucas", "Poucas unidades"], ["acabou", "Acabou"]].map(function(e){
+        return '<option value="' + e[0] + '"'
+          + (ofertaEdit && ofertaEdit.estoque === e[0] ? ' selected' : '') + '>' + e[1] + '</option>';
+      }).join('')
+    + '</select></div>'
+    + '<div class="field full"><label for="f-condicao">Condições da promoção</label>'
+    + '<input id="f-condicao" value="' + (ofertaEdit && ofertaEdit.condicao ? esc(ofertaEdit.condicao) : '')
+    + '" placeholder="Ex.: Preço de clube: informe o CPF cadastrado no caixa."></div>'
+    + '<div class="field full"><label for="f-foto">Foto do produto (opcional)</label>'
+    + '<input id="f-foto" type="file" accept="image/*">'
+    + '<div class="hint">Sem foto, usamos uma imagem parecida do catálogo.</div>'
+    + '<img class="foto-preview" id="foto-preview" alt="Prévia da foto do produto"'
+    + (fotoAtual ? ' src="' + fotoAtual + '"' : ' hidden') + '></div>'
+    + '<label class="check-row full"><input type="checkbox" id="f-destaque" aria-label="Destaque patrocinado"'
+    + (ofertaEdit && ofertaEdit.patrocinado ? ' checked' : '') + '>'
+    + '<span><b>Destaque patrocinado</b> — produto em evidência no catálogo e nas ofertas, sempre com selo de publicidade. Não altera o ranking do menor preço.</span></label>'
+    + '</div>'
+    + '<div class="form-error" id="form-error" role="alert"></div>'
+    + '<div class="import-actions"><button class="btn btn-primary" type="submit">'
+    + (editando ? 'Salvar e publicar' : 'Publicar no catálogo') + '</button>'
+    + (editando ? '<button class="btn btn-ghost" type="button" data-action="cancel-edit">Cancelar</button>' : '')
+    + '</div></form></section>';
+}
+
+function formPlanilhaParceiro(){
+  return '<section class="card"><h2>Planilha modelo</h2>'
+    + '<p class="small muted" style="margin:0 0 12px">A planilha já vem pronta, com linhas de exemplo. '
+    + 'Você só preenche os produtos do seu mercado, salva como CSV e sobe de volta aqui.</p>'
+    + '<button class="btn btn-primary download-model" data-action="download-template">Baixar planilha modelo</button>'
+    + '<ol class="steps">'
+    + '<li><span class="step-num">1</span><span>Baixe a planilha modelo e abra no Excel ou Google Planilhas.</span></li>'
+    + '<li><span class="step-num">2</span><span>Troque as linhas de exemplo pelos seus produtos e preços. Salve como <b>CSV</b>.</span></li>'
+    + '<li><span class="step-num">3</span><span>Envie aqui embaixo, confira a prévia e publique.</span></li>'
+    + '</ol>'
+    + '<div class="import-actions">'
+    + '<label class="file-label upload-model">Enviar planilha preenchida'
+    + '<input type="file" id="import-file" accept=".csv,text/csv,text/plain" aria-label="Enviar planilha preenchida em CSV"></label>'
+    + '<button class="btn btn-ghost" data-action="sample-import">Ver um exemplo de prévia</button>'
+    + '</div><div id="import-area">'
+    + (state.importPreview ? previewImportacao()
+        : '<p class="small muted" style="margin-top:16px">Nenhuma planilha enviada ainda. '
+          + 'Depois de enviar, você confere tudo antes de publicar. Se alguma linha tiver problema, a gente aponta o que corrigir.</p>')
+    + '</div></section>';
+}
+
+function formConexaoParceiro(conta){
+  if (conta.conexao){
+    return '<section class="card"><h2>Conectar sistema</h2>'
+      + '<p class="small" style="margin:0 0 8px"><span class="status-ok">Solicitação registrada</span> '
+      + 'em ' + esc(formatarDataHora(conta.conexao.solicitadoEm)) + '.</p>'
+      + '<div class="report-row"><span>Sistema</span><b>' + esc(conta.conexao.sistema) + '</b></div>'
+      + '<div class="report-row"><span>Contato</span><b>' + esc(conta.conexao.contato) + '</b></div>'
+      + '<div class="report-row"><span>Status</span><b>' + esc(conta.conexao.status) + '</b></div>'
+      + '<p class="small muted">Nesta demonstração a solicitação fica salva neste aparelho. '
+      + 'Na operação real, nossa equipe entra em contato e conecta o sistema do mercado ao MarketMate '
+      + 'para puxar produtos e preços automaticamente.</p>'
+      + '<div class="import-actions"><button class="btn btn-ghost" data-action="cancel-connection">Cancelar solicitação</button></div>'
+      + '</section>';
+  }
+  return '<section class="card"><h2>Conectar sistema</h2>'
+    + '<p class="small muted" style="margin:0">Se o seu mercado já tem sistema ou app com produtos e preços, '
+    + 'solicite a conexão. A gente puxa tudo automaticamente, sem digitar um por um.</p>'
+    + '<form id="partner-connect-form"><div class="form-grid">'
+    + '<div class="field full"><label for="c-sistema">Nome do sistema *</label>'
+    + '<input id="c-sistema" required placeholder="Ex.: Sistema da loja, ERP, app próprio"></div>'
+    + '<div class="field full"><label for="c-contato">E-mail ou telefone para contato *</label>'
+    + '<input id="c-contato" required placeholder="Ex.: gerente@mercado.com.br"></div>'
+    + '<div class="field full"><label for="c-obs">Observações</label>'
+    + '<textarea id="c-obs" placeholder="Ex.: atualizamos preços toda segunda de manhã"></textarea></div>'
+    + '</div><div class="form-error" id="connect-error" role="alert"></div>'
+    + '<div class="import-actions"><button class="btn btn-primary" type="submit">Solicitar conexão</button></div>'
+    + '</form></section>';
+}
+
+function listaProdutosParceiro(conta, m, itens){
+  var html = sectionHead('Produtos publicados',
+      itens.length ? 'Só os produtos do seu mercado. Toque em Editar para mudar preço, disponibilidade ou destaque.'
+                   : 'Nada publicado ainda.',
+      '<button class="link-btn" data-action="catalog" data-id="' + m.id + '">Ver como o cliente ' + chevron() + '</button>');
+  if (!itens.length){
+    return html + '<div class="card partner-empty"><h3>Seu catálogo está vazio</h3>'
+      + '<p>Cadastre o primeiro produto na mão ou baixe a planilha modelo, preencha e suba de volta. '
+      + 'Ele aparece na hora para o cliente.</p>'
+      + '<button class="btn btn-primary" data-action="partner-method" data-id="manual">Cadastrar um produto</button> '
+      + '<button class="btn btn-ghost" data-action="partner-method" data-id="planilha">Usar a planilha modelo</button></div>';
+  }
+  html += '<div class="card" style="padding-top:6px;padding-bottom:6px"><div class="partner-list">'
+    + itens.slice().sort(function(a, b){ return a.produto.nome.localeCompare(b.produto.nome); }).map(function(x){
+        var p = x.produto, o = x.oferta, est = estoqueInfo(o.estoque);
+        var desconto = o.precoAntigo && o.precoAntigo > o.preco
+          ? Math.round((1 - o.preco / o.precoAntigo) * 100) : 0;
+        var confirmando = state.confirmDeleteId === p.id;
+        return '<div class="partner-row">' + thumbProduto(p) + '<div class="grow"><h3>' + esc(p.nome)
+          + (o.patrocinado ? ' <span class="sponsored-tag">Patrocinado</span>' : '')
+          + (desconto ? ' <span class="badge badge-best">-' + desconto + '%</span>' : '') + '</h3>'
+          + '<div class="market-meta">' + esc(p.marca) + ' · ' + esc(p.tamanho) + ' · ' + esc(p.cat)
+          + (o.codigoBarras ? '<br>Código de barras ' + esc(o.codigoBarras) : '')
+          + '<br><span class="dot ' + est.dot + '" style="display:inline-block;vertical-align:middle"></span> ' + est.txt
+          + ' · oferta ' + esc(o.validade) + ' · ' + esc(o.atualizado) + '</div></div>'
+          + '<div class="partner-price"><div class="price">' + money(o.preco) + '</div>'
+          + '<div class="per-unit">' + porUnidade(p, o.preco)
+          + (o.clube ? ' · clube ' + money(o.clube) : '')
+          + (o.precoAntigo ? ' · antes ' + money(o.precoAntigo) : '') + '</div></div>'
+          + '<div class="partner-row-actions">'
+          + (confirmando
+              ? '<button class="btn btn-danger btn-sm" data-action="confirm-delete" data-id="' + p.id + '">Confirmar exclusão</button>'
+                + '<button class="btn btn-ghost btn-sm" data-action="cancel-delete">Voltar</button>'
+              : '<button class="btn btn-ghost btn-sm" data-action="edit-product" data-id="' + p.id + '">Editar</button>'
+                + '<button class="btn btn-ghost btn-sm" data-action="delete-product" data-id="' + p.id + '">Excluir</button>')
+          + '</div></div>';
+      }).join('')
+    + '</div></div>';
+  return html;
+}
+
+function viewParceiro(){
+  var conta = contaAtual();
+  if (!conta) return viewParceiroSemConta();
+  var m = mercado(conta.mercadoId) || registrarMercadoDaConta(conta);
+  state.parceiroMercado = m.id;
+  var itens = ofertasDaConta(conta);
+  var metodo = state.parceiroMetodo || "manual";
+  var lugar = [conta.bairroNome, conta.cidade].filter(Boolean).join(", ");
+  var html = '<section class="partner-top">'
+    + '<span class="partner-avatar" aria-hidden="true">' + esc(iniciaisDe(conta.nome)) + '</span>'
+    + '<div class="grow"><span class="partner-kicker2">Área do mercado</span>'
+    + '<h1>' + esc(conta.nome)
+    + (conta.demo ? ' <span class="badge badge-demo">Demonstração</span>' : '') + '</h1>'
+    + '<p>' + esc(conta.responsavel || "") + (conta.responsavel ? ' · ' : '')
+    + esc(lugar || "São Paulo") + ' · ' + esc(conta.email) + '<br>'
+    + 'Você está gerenciando só este mercado.</p></div>'
+    + '<div class="partner-row-actions">'
+    + '<button class="btn btn-ghost btn-sm" data-action="go" data-view="inicio">Ver como cliente</button>'
+    + '<button class="btn btn-ghost btn-sm" data-action="partner-logout">Sair</button>'
+    + '</div></section>'
+    + dashboardParceiro(conta, itens)
+    + '<div class="method-tabs" role="group" aria-label="Jeitos de cadastrar produtos">'
+    + [["manual", "Manual", "um produto por vez"],
+       ["planilha", "Planilha modelo", "baixar, preencher e subir"],
+       ["sistema", "Conectar sistema", "puxar preços automaticamente"]].map(function(t){
+        var ativa = metodo === t[0];
+        return '<button class="method-btn' + (ativa ? ' active' : '') + '" data-action="partner-method" data-id="' + t[0]
+          + '" aria-pressed="' + ativa + '"><b>' + t[1] + '</b><span>' + t[2] + '</span></button>';
+      }).join('')
+    + '</div>';
+  if (metodo === "planilha") html += formPlanilhaParceiro();
+  else if (metodo === "sistema") html += formConexaoParceiro(conta);
+  else html += formManualParceiro(conta, m);
+  html += listaProdutosParceiro(conta, m, itens)
+    + demoNota()
+    + '<p class="note-box">Destaque patrocinado sempre aparece para o cliente com o selo <b>Patrocinado</b> '
+    + 'e nunca muda a ordem do menor preço.</p>';
+  return html;
+}
+
 
 function previewImportacao(){
   var rows = state.importPreview || [];
@@ -3707,6 +4438,7 @@ function previewImportacao(){
           + thumbProduto({nome:r.nome,categoria:r.categoria,cat:r.categoria})
           + '<div><h3>'+esc(r.nome||"(sem nome)")+'</h3>'
           + '<div class="import-meta">Linha '+r.linha+' · '+esc(r.marca)+' · '+esc(r.tamanho||"sem tamanho")
+          + (r.codigoBarras ? ' · código '+esc(r.codigoBarras) : '')
           + ' · '+est.txt
           + (r.clube!=null ? ' · clube '+money(r.clube) : '')
           + (r.patrocinado ? ' · <span class="sponsored-tag">Patrocinado</span>' : '')
@@ -3743,6 +4475,7 @@ function abrirFolha(html, rotulo){
   sheet.focus({preventScroll:true});
 }
 function fecharModal(){
+  if (typeof pararScanner === "function") pararScanner();
   var back = document.getElementById("modal-back");
   var estavaAberta = back.classList.contains("open");
   back.classList.remove("open");
@@ -3774,7 +4507,9 @@ function renderFolha(){
       + choiceRow('location-sheet', '', esc(rotuloLugar()), geoTemPosicao() ? 'Sua localização real · alterar raio de busca' : 'Usar minha localização ou ver bairros de exemplo', false)
       + '</div>'
       + '<h3 class="sheet-section">Para mercados</h3><div class="choice-list">'
-      + choiceRow('go', '', 'Sou um mercado', 'Área separada de cadastro e preços', state.view==="parceiro")
+      + choiceRow('go', '', 'Sou um mercado',
+          contaAtual() ? esc(contaAtual().nome) + ' · dashboard e cadastro' : 'Criar acesso ou entrar com e-mail e senha',
+          state.view==="parceiro")
       + '</div>';
     /* choiceRow não carrega data-view; ajusta os destinos do menu */
     html = html.replace('data-action="go" data-id="" aria-pressed="'+(state.view==="inicio" || state.view==="catalogos")+'"',
@@ -3859,7 +4594,7 @@ function aplicarFolha(){
       ? "Agora mostrando mercados perto de "+rotuloLugar()
       : "Agora mostrando o exemplo de "+bairroAtual().nome);
   } else if (folha.tipo === "mercado"){
-    if (folha.destino === "parceiro"){ state.parceiroMercado = folha.mercado; state.editingId = null; }
+    if (folha.destino === "parceiro"){ /* mercado só muda saindo e entrando com outro acesso */ }
     else state.mercadoCatalogo = folha.mercado;
     fecharModal(); render();
   } else if (folha.tipo === "filtro"){
@@ -4062,6 +4797,223 @@ function irPara(view){
   var sc = document.getElementById("scroll");
   if (sc) sc.scrollTop = 0;
 }
+/* ================= Acesso do mercado e ferramentas ================= */
+function mostrarErroForm(id, mensagens){
+  var box = document.getElementById(id);
+  if (!box) return;
+  box.innerHTML = '<b>Confira antes de continuar:</b><ul class="error-list">'
+    + mensagens.map(function(e){ return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>';
+  box.classList.add("show");
+  box.scrollIntoView({behavior:"smooth", block:"center"});
+}
+function valorCampo(id){
+  var el = document.getElementById(id);
+  return el ? el.value.trim() : "";
+}
+function entrarNaConta(conta, mensagem){
+  demoDB.sessionId = conta.id;
+  state.parceiroMercado = conta.mercadoId;
+  state.parceiroMetodo = "manual";
+  state.editingId = null; state.importPreview = null; state.fotoTemp = null;
+  state.confirmDeleteId = null;
+  registrarMercadoDaConta(conta);
+  salvarDemoDB();
+  render();
+  var sc = document.getElementById("scroll");
+  if (sc) sc.scrollTop = 0;
+  toast(mensagem);
+}
+function criarContaMercado(){
+  var nome = valorCampo("a-mercado"), responsavel = valorCampo("a-responsavel");
+  var email = valorCampo("a-email").toLowerCase(), senha = valorCampo("a-senha");
+  var bairroId = valorCampo("a-bairro"), bairroOutro = valorCampo("a-bairro-outro");
+  var cidade = valorCampo("a-cidade") || "São Paulo";
+  var tipo = valorCampo("a-tipo"), horario = valorCampo("a-horario");
+  var erros = [];
+  if (nome.length < 2) erros.push("Escreva o nome do mercado.");
+  if (responsavel.length < 2) erros.push("Escreva o seu nome.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) erros.push("E-mail inválido. Confira e tente de novo.");
+  if (senha.length < 6) erros.push("A senha precisa ter pelo menos 6 caracteres.");
+  if (!bairroId && !bairroOutro) erros.push("Escolha o bairro ou escreva outro bairro.");
+  if (demoDB.accounts.some(function(a){ return a.email === email; }))
+    erros.push("Já existe um acesso com esse e-mail neste aparelho. Toque em “Já tenho acesso” para entrar.");
+  if (erros.length){ mostrarErroForm("auth-error", erros); return; }
+  var bairro = BAIRROS.filter(function(b){ return b.id === bairroId; })[0];
+  var id = "conta-" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+  var seqConta = demoDB.accounts.length + 1;
+  while (demoDB.accounts.some(function(a){ return a.id === id; })){
+    id = id + "-" + seqConta; seqConta++;
+  }
+  var mercadoId = "mercado-" + slug(nome) + "-" + id.slice(-4);
+  while (mercado(mercadoId)) mercadoId += "x";
+  var conta = {
+    id:id, mercadoId:mercadoId, nome:nome, responsavel:responsavel, email:email,
+    senhaHash:hashSenha(senha), bairroId:bairro ? bairro.id : "",
+    bairroNome:bairro ? bairro.nome : bairroOutro, cidade:cidade, tipo:tipo,
+    horario:horario, criadoEm:new Date().toISOString(),
+    ultimaAtualizacao:new Date().toISOString(), conexao:null
+  };
+  demoDB.accounts.push(conta);
+  entrarNaConta(conta, "Acesso criado! Agora cadastre os produtos do " + nome + ".");
+}
+function entrarContaMercado(){
+  var email = valorCampo("l-email").toLowerCase(), senha = valorCampo("l-senha");
+  if (email === DEMO_EMAIL && senha === DEMO_SENHA){ entrarComoGerenteDemo(); return; }
+  var conta = demoDB.accounts.filter(function(a){ return a.email === email; })[0];
+  if (!conta || conta.senhaHash !== hashSenha(senha)){
+    mostrarErroForm("auth-error", ["E-mail ou senha não conferem neste aparelho. "
+      + "Se ainda não criou o acesso, toque em “Criar acesso”."]);
+    return;
+  }
+  entrarNaConta(conta, "Bem-vindo de volta, " + conta.nome + "!");
+}
+var DEMO_EMAIL = "demo@marketmate.com.br";
+var DEMO_SENHA = "demo123";
+function semearProdutosDemo(conta){
+  [
+    {codigoBarras:"7891000100103", nome:"Arroz branco tipo 1", marca:"Qualitá",
+     categoria:"Mercearia", tamanho:"Pacote 5 kg", quantidade:5, unidade:"kg",
+     preco:21.99, clube:20.49, precoAntigo:25.90, validade:"válido até 15/01",
+     estoque:"disponivel", condicao:"Preço de clube: informe o CPF cadastrado no caixa.",
+     patrocinado:true, origem:"planilha"},
+    {codigoBarras:"7891000100202", nome:"Leite integral UHT", marca:"Qualitá",
+     categoria:"Frios e laticínios", tamanho:"Caixa 1 L", quantidade:1, unidade:"L",
+     preco:4.79, clube:4.49, precoAntigo:null, validade:"válido até 15/01",
+     estoque:"disponivel", condicao:null, patrocinado:false, origem:"planilha"},
+    {codigoBarras:"", nome:"Frango inteiro congelado", marca:"Sadia",
+     categoria:"Frios e laticínios", tamanho:"Preço por kg", quantidade:1, unidade:"kg",
+     preco:12.90, clube:null, precoAntigo:15.90, validade:"válido até 10/01",
+     estoque:"poucas", condicao:"Oferta do encarte, sem quantidade mínima.",
+     patrocinado:true, origem:"manual"},
+    {codigoBarras:"7899999999999", nome:"Café especial da casa", marca:"Mercado Demonstração",
+     categoria:"Mercearia", tamanho:"Pacote 500 g", quantidade:0.5, unidade:"kg",
+     preco:14.99, clube:null, precoAntigo:19.99, validade:"válido até 20/01",
+     estoque:"disponivel", condicao:null, patrocinado:false, origem:"manual"},
+    {codigoBarras:"7891000100301", nome:"Lava-roupas em pó", marca:"Omo",
+     categoria:"Limpeza", tamanho:"Pacote 800 g", quantidade:0.8, unidade:"kg",
+     preco:16.99, clube:null, precoAntigo:21.90, validade:"válido até 15/01",
+     estoque:"acabou", condicao:null, patrocinado:false, origem:"planilha"}
+  ].forEach(function(dados){ aplicarProdutoParceiro(conta.mercadoId, dados, conta); });
+}
+function contaDemo(){
+  var conta = demoDB.accounts.filter(function(a){ return a.demo || a.email === DEMO_EMAIL; })[0];
+  if (!conta){
+    var id = "conta-demo-" + Date.now().toString(36);
+    var seq = demoDB.accounts.length + 1;
+    while (demoDB.accounts.some(function(a){ return a.id === id; })){
+      id = id + "-" + seq; seq++;
+    }
+    var mercadoId = "mercado-demonstracao";
+    while (mercado(mercadoId)) mercadoId += "x";
+    conta = {
+      id:id, mercadoId:mercadoId, nome:"Mercado Demonstração",
+      responsavel:"Gerente demo", email:DEMO_EMAIL,
+      senhaHash:hashSenha(DEMO_SENHA), bairroId:"vila-mariana",
+      bairroNome:"Vila Mariana", cidade:"São Paulo", tipo:"Supermercado de bairro",
+      horario:"Seg a sáb, 7h às 22h · Dom, 7h às 20h",
+      criadoEm:new Date().toISOString(), ultimaAtualizacao:new Date().toISOString(),
+      conexao:null, demo:true
+    };
+    demoDB.accounts.push(conta);
+    registrarMercadoDaConta(conta);
+    semearProdutosDemo(conta);
+    semearStatsDemo(conta);
+  } else {
+    if (!conta.demo){
+      conta.demo = true;
+      registrarMercadoDaConta(conta);
+      if (!ofertasDaConta(conta).length) semearProdutosDemo(conta);
+    }
+    semearStatsDemo(conta);
+    salvarDemoDB();
+  }
+  return conta;
+}
+function entrarComoGerenteDemo(){
+  entrarNaConta(contaDemo(),
+    "Você entrou como gerente demo do Mercado Demonstração.");
+}
+function lerFotoProduto(file, pronto){
+  if (!file){ pronto(null); return; }
+  if (file.type && file.type.indexOf("image/") !== 0){
+    toast("Esse arquivo não é uma foto. Escolha uma imagem.");
+    pronto(null); return;
+  }
+  var url = URL.createObjectURL(file);
+  var img = new Image();
+  img.onload = function(){
+    try {
+      var max = 640, escala = Math.min(1, max / Math.max(img.width, img.height));
+      var canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.width * escala));
+      canvas.height = Math.max(1, Math.round(img.height * escala));
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      pronto(canvas.toDataURL("image/jpeg", 0.82));
+    } catch (e) { pronto(null); }
+    URL.revokeObjectURL(url);
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); pronto(null); };
+  img.src = url;
+}
+var scannerStream = null, scannerTimer = null;
+function pararScanner(){
+  if (scannerTimer){ clearInterval(scannerTimer); scannerTimer = null; }
+  if (scannerStream){
+    scannerStream.getTracks().forEach(function(t){ t.stop(); });
+    scannerStream = null;
+  }
+}
+function abrirScannerCodigo(){
+  var html = sheetToolbar('Ler código de barras')
+    + '<p class="small muted" style="margin:0 4px 12px">Aponte a câmera para o código de barras do produto.</p>'
+    + '<video class="scanner-video" id="scanner-video" playsinline muted aria-label="Câmera para ler o código de barras"></video>'
+    + '<p class="small" id="scanner-status" role="status" style="margin:12px 4px 0">Abrindo a câmera…</p>'
+    + '<div class="import-actions"><button class="btn btn-ghost" data-action="sheet-cancel">Cancelar e digitar o código</button></div>';
+  abrirFolha(html, 'Ler código de barras');
+  var status = document.getElementById("scanner-status");
+  function indisponivel(){
+    if (status) status.textContent = "A leitura pela câmera não está disponível neste navegador. "
+      + "Feche aqui e digite os números do código de barras no campo.";
+  }
+  if (!("BarcodeDetector" in window) || !navigator.mediaDevices
+      || !navigator.mediaDevices.getUserMedia){ indisponivel(); return; }
+  var detector;
+  try {
+    detector = new window.BarcodeDetector({formats:["ean_13", "ean_8", "upc_a", "upc_e", "code_128"]});
+  } catch (e){ indisponivel(); return; }
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}, audio:false})
+    .then(function(stream){
+      scannerStream = stream;
+      var video = document.getElementById("scanner-video");
+      if (!video){ pararScanner(); return; }
+      video.srcObject = stream;
+      return video.play();
+    })
+    .then(function(){
+      if (!scannerStream) return;
+      if (status) status.textContent = "Procurando o código de barras…";
+      scannerTimer = setInterval(function(){
+        var video = document.getElementById("scanner-video");
+        if (!video || video.readyState < 2) return;
+        detector.detect(video).then(function(codigos){
+          if (!codigos || !codigos.length) return;
+          var codigo = String(codigos[0].rawValue || "").replace(/\D/g, "");
+          if (!codigo) return;
+          pararScanner(); fecharModal();
+          var campo = document.getElementById("f-codigo");
+          if (campo){ campo.value = codigo; campo.focus(); }
+          toast("Código lido: " + codigo);
+        }).catch(function(){});
+      }, 350);
+    })
+    .catch(function(){
+      pararScanner();
+      if (status) status.textContent = "Não consegui abrir a câmera. "
+        + "Libere a câmera nas configurações do navegador ou digite o código no campo.";
+    });
+}
+
+
 function bindViewControls(){
   var carrossel = document.getElementById("ad-carousel");
   if (carrossel){
@@ -4082,62 +5034,98 @@ function bindViewControls(){
   if (toggle) toggle.addEventListener("change", function(){
     state.considerarDeslocamento = this.checked; render();
   });
+  var authCreate = document.getElementById("partner-auth-create");
+  if (authCreate) authCreate.addEventListener("submit", function(ev){
+    ev.preventDefault(); criarContaMercado();
+  });
+  var authLogin = document.getElementById("partner-auth-login");
+  if (authLogin) authLogin.addEventListener("submit", function(ev){
+    ev.preventDefault(); entrarContaMercado();
+  });
+  var connectForm = document.getElementById("partner-connect-form");
+  if (connectForm) connectForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var conta = contaAtual();
+    if (!conta) return;
+    var sistema = valorCampo("c-sistema"), contato = valorCampo("c-contato");
+    var erros = [];
+    if (!sistema) erros.push("Escreva o nome do sistema do mercado.");
+    if (!contato) erros.push("Deixe um e-mail ou telefone para contato.");
+    if (erros.length){ mostrarErroForm("connect-error", erros); return; }
+    conta.conexao = {sistema:sistema, contato:contato, obs:valorCampo("c-obs"),
+      status:"aguardando contato", solicitadoEm:new Date().toISOString()};
+    tocarConta(conta);
+    toast("Solicitação de conexão registrada");
+    render();
+  });
   var importFile = document.getElementById("import-file");
   if (importFile) importFile.addEventListener("change", function(){
     var file = this.files && this.files[0];
     if (!file) return;
+    if (!/\.csv$/i.test(file.name) && file.type && file.type.indexOf("csv") === -1
+        && file.type.indexOf("text") === -1){
+      toast("Envie a planilha salva como CSV. No Excel: Salvar como, CSV.");
+      this.value = "";
+      return;
+    }
     var reader = new FileReader();
     reader.onload = function(){
       state.importPreview = parsePlanilha(String(reader.result || ""));
-      if (!state.importPreview.length) toast("Não consegui ler produtos dessa planilha. Confira o modelo de colunas.");
+      if (!state.importPreview.length) toast("Não consegui ler produtos dessa planilha. Baixe a planilha modelo e confira o preenchimento.");
       else toast("Planilha carregada: confira a prévia antes de publicar");
       render();
     };
+    reader.onerror = function(){ toast("Não consegui abrir esse arquivo. Tente de novo."); };
     reader.readAsText(file);
+  });
+  var fotoInput = document.getElementById("f-foto");
+  if (fotoInput) fotoInput.addEventListener("change", function(){
+    var file = this.files && this.files[0];
+    lerFotoProduto(file, function(dataUrl){
+      state.fotoTemp = dataUrl;
+      var prev = document.getElementById("foto-preview");
+      if (prev && dataUrl){ prev.src = dataUrl; prev.hidden = false; }
+      if (dataUrl) toast("Foto pronta para publicar junto com o produto");
+    });
   });
   var partnerForm = document.getElementById("partner-form");
   if (partnerForm) partnerForm.addEventListener("submit", function(ev){
     ev.preventDefault();
-    function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+    var conta = contaAtual();
+    if (!conta){ toast("Entre com o acesso do seu mercado primeiro."); render(); return; }
+    var editandoAntes = state.editingId ? produto(state.editingId) : null;
     var dados = {
-      nome: val("f-nome"), marca: val("f-marca") || "Marca do mercado",
-      categoria: val("f-categoria"), tamanho: val("f-tamanho"),
-      quantidade: parsePreco(val("f-quantidade")), unidade: val("f-unidade"),
-      preco: parsePreco(val("f-preco")), clube: parsePreco(val("f-clube")),
-      precoAntigo: parsePreco(val("f-antigo")),
-      validade: val("f-validade") ? ("válido até " + val("f-validade")) : "válido até 03/01",
-      estoque: val("f-estoque"), condicao: val("f-condicao") || null,
-      patrocinado: document.getElementById("f-destaque").checked
+      codigoBarras: valorCampo("f-codigo").replace(/\D/g, ""),
+      nome: valorCampo("f-nome"), marca: valorCampo("f-marca") || "Marca do mercado",
+      categoria: valorCampo("f-categoria"), tamanho: valorCampo("f-tamanho"),
+      quantidade: parsePreco(valorCampo("f-quantidade")), unidade: valorCampo("f-unidade"),
+      preco: parsePreco(valorCampo("f-preco")), clube: parsePreco(valorCampo("f-clube")),
+      precoAntigo: parsePreco(valorCampo("f-antigo")),
+      validade: valorCampo("f-validade") ? ("válido até " + valorCampo("f-validade")) : "válido até 03/01",
+      estoque: valorCampo("f-estoque"), condicao: valorCampo("f-condicao") || null,
+      patrocinado: document.getElementById("f-destaque").checked,
+      foto: state.fotoTemp || (editandoAntes ? editandoAntes.fotoData : null),
+      origem: "manual"
     };
     var erros = validarLinhaImportacao(dados);
     if (erros.length){
-      var box = document.getElementById("form-error");
-      if (box){
-        box.innerHTML = '<b>Confira antes de publicar:</b><ul class="error-list">'
-          + erros.map(function(e){return '<li>'+esc(e)+'</li>';}).join('') + '</ul>';
-        box.classList.add("show");
-      }
-      var campo = !dados.nome ? "f-nome" : ((dados.preco==null||dados.preco<=0) ? "f-preco" : "f-quantidade");
+      mostrarErroForm("form-error", erros);
+      var campo = !dados.nome ? "f-nome"
+        : ((dados.preco == null || dados.preco <= 0) ? "f-preco"
+        : ((dados.quantidade == null || dados.quantidade <= 0) ? "f-quantidade" : "f-codigo"));
       var elCampo = document.getElementById(campo);
       if (elCampo) elCampo.focus();
       return;
     }
-    if (state.editingId){
-      var p = produto(state.editingId);
-      p.nome = dados.nome; p.marca = dados.marca; p.cat = dados.categoria;
-      p.tamanho = dados.tamanho || p.tamanho; p.qtd = dados.quantidade; p.un = dados.unidade;
-      state.overrides[state.parceiroMercado+"|"+p.id] = {
-        preco:dados.preco, clube:dados.clube, precoAntigo:dados.precoAntigo,
-        condicao:dados.condicao, estoque:dados.estoque, validade:dados.validade,
-        patrocinado:dados.patrocinado
-      };
-      state.editingId = null;
-      toast("Produto atualizado no catálogo");
-    } else {
-      aplicarProdutoParceiro(state.parceiroMercado, dados);
-      toast(dados.nome+" publicado no catálogo do "+mercado(state.parceiroMercado).nome);
-    }
+    var eraEdicao = !!state.editingId;
+    var publicado = aplicarProdutoParceiro(conta.mercadoId, dados, conta, state.editingId);
+    state.editingId = null; state.fotoTemp = null; state.confirmDeleteId = null;
+    toast(eraEdicao
+      ? publicado.nome + " atualizado no catálogo do " + conta.nome
+      : publicado.nome + " publicado! Já aparece para o cliente.");
     render();
+    var sc = document.getElementById("scroll");
+    if (sc) sc.scrollTop = 0;
   });
   var budget = document.getElementById("budget-input");
   if (budget) budget.addEventListener("input", function(){
@@ -4220,8 +5208,12 @@ document.addEventListener("click", function(ev){
     var mercadoId = el.getAttribute("data-market");
     var prodEscolhido = produto(id), mercadoDaEscolha = mercado(mercadoId);
     if (prodEscolhido && mercadoDaEscolha){
+      var jaEstavaNaLista = !!state.lista[id];
+      var escolhaAnterior = state.escolhasProduto[id];
       if (!state.lista[id]) state.lista[id] = 1;
       state.escolhasProduto[id] = mercadoId;
+      if (!jaEstavaNaLista || escolhaAnterior !== mercadoId)
+        registrarEntradaNaLista(prodEscolhido, mercadoDaEscolha);
       state.mercadoEscolhido = mercadoId;
       render();
       reabrirDetalhe(id, '[data-action="choose-offer-market"][data-market="'+mercadoId+'"]');
@@ -4232,12 +5224,26 @@ document.addEventListener("click", function(ev){
     }
   }
   else if (action==="add"){
-    state.lista[id] = (state.lista[id]||0) + 1;
+    var jaTinhaNaLista = state.lista[id] || 0;
+    var mercadoDoAnuncio = el.getAttribute("data-market");
+    state.lista[id] = jaTinhaNaLista + 1;
+    if (!jaTinhaNaLista){
+      if (mercadoDoAnuncio && mercado(mercadoDoAnuncio)
+          && oferta(produto(id), mercado(mercadoDoAnuncio)))
+        state.escolhasProduto[id] = mercadoDoAnuncio;
+      registrarEntradaNaLista(produto(id),
+        mercadoDestinoDaLista(produto(id), mercadoDoAnuncio));
+    }
     toast(produto(id).nome+" adicionado à lista");
     render();
     if (detalheAtual) reabrirDetalhe(detalheAtual);
   }
-  else if (action==="inc"){ state.lista[id] = (state.lista[id]||0)+1; render();
+  else if (action==="inc"){
+    var qtdAntesInc = state.lista[id] || 0;
+    state.lista[id] = qtdAntesInc + 1;
+    if (!qtdAntesInc)
+      registrarEntradaNaLista(produto(id), mercadoDestinoDaLista(produto(id)));
+    render();
     if (detalheAtual) reabrirDetalhe(detalheAtual, '[data-action="inc"][data-id="'+id+'"]'); }
   else if (action==="dec"){
     state.lista[id] = (state.lista[id]||0)-1;
@@ -4265,45 +5271,123 @@ document.addEventListener("click", function(ev){
   }
   else if (action==="swap"){
     var alt = el.getAttribute("data-alt"), qtd = state.lista[id]||1;
+    var altJaEstava = state.lista[alt] || 0;
     delete state.lista[id];
     delete state.escolhasProduto[id];
-    state.lista[alt] = (state.lista[alt]||0) + qtd;
+    state.lista[alt] = altJaEstava + qtd;
+    if (!altJaEstava && produto(alt))
+      registrarEntradaNaLista(produto(alt), mercadoDestinoDaLista(produto(alt)));
     toast("Item trocado pela alternativa mais barata");
     render();
   }
   else if (action==="detail") abrirDetalhe(id);
   else if (action==="close-modal") fecharModal();
-  else if (action==="partner-market"){ state.parceiroMercado = id; state.editingId = null; render(); }
+  else if (action==="partner-demo"){ entrarComoGerenteDemo(); }
+  else if (action==="fill-demo"){
+    state.parceiroAuthMode = "entrar"; render();
+    var campoEmailDemo = document.getElementById("l-email");
+    var campoSenhaDemo = document.getElementById("l-senha");
+    if (campoEmailDemo) campoEmailDemo.value = DEMO_EMAIL;
+    if (campoSenhaDemo) campoSenhaDemo.value = DEMO_SENHA;
+    var formLogin = document.getElementById("partner-auth-login");
+    if (formLogin) formLogin.scrollIntoView({behavior:"smooth", block:"center"});
+    toast("Acesso demo preenchido. Toque em Entrar.");
+  }
+  else if (action==="auth-mode"){ state.parceiroAuthMode = id; render(); }
+  else if (action==="fill-login"){
+    var campoEmail = document.getElementById("l-email");
+    if (campoEmail){ campoEmail.value = id; }
+    var campoSenha = document.getElementById("l-senha");
+    if (campoSenha) campoSenha.focus();
+  }
+  else if (action==="partner-logout"){
+    var contaSaindo = contaAtual();
+    demoDB.sessionId = null;
+    state.parceiroMercado = null; state.editingId = null; state.importPreview = null;
+    state.fotoTemp = null; state.confirmDeleteId = null; state.parceiroAuthMode = "entrar";
+    salvarDemoDB(); render();
+    toast(contaSaindo ? "Você saiu do " + contaSaindo.nome + ". Os produtos dele continuam publicados neste aparelho."
+                      : "Você saiu da área do mercado.");
+  }
+  else if (action==="partner-method"){
+    state.parceiroMetodo = id;
+    if (id !== "manual"){ state.editingId = null; state.fotoTemp = null; }
+    render();
+    var sc2 = document.getElementById("scroll");
+    if (sc2) sc2.scrollTop = 0;
+  }
+  else if (action==="scan-barcode"){ abrirScannerCodigo(); }
+  else if (action==="cancel-connection"){
+    var contaConexao = contaAtual();
+    if (contaConexao){ contaConexao.conexao = null; tocarConta(contaConexao); }
+    toast("Solicitação de conexão cancelada");
+    render();
+  }
   else if (action==="sample-import"){
     state.importPreview = parsePlanilha(PLANILHA_EXEMPLO);
-    toast("Planilha de exemplo carregada");
+    toast("Exemplo carregado: confira a prévia e os erros apontados");
     render();
   }
   else if (action==="cancel-import"){ state.importPreview = null; render(); }
   else if (action==="publish-import"){
+    var contaImport = contaAtual();
+    if (!contaImport){ toast("Entre com o acesso do seu mercado primeiro."); render(); return; }
     var rows = (state.importPreview||[]).filter(function(r){return !r.erros.length;});
-    rows.forEach(function(r){ aplicarProdutoParceiro(state.parceiroMercado, r); });
+    rows.forEach(function(r){ aplicarProdutoParceiro(contaImport.mercadoId, r, contaImport); });
     state.importPreview = null;
-    toast(rows.length+" produtos publicados no catálogo do "+mercado(state.parceiroMercado).nome);
+    toast(rows.length + (rows.length === 1 ? " produto publicado" : " produtos publicados")
+      + " no catálogo do " + contaImport.nome);
     render();
+    var sc3 = document.getElementById("scroll");
+    if (sc3) sc3.scrollTop = 0;
   }
   else if (action==="download-template"){
     var csv = COLUNAS_PLANILHA.join(";")+"\n"
-      +"Arroz branco tipo 1;Qualitá;Mercearia;Pacote 5 kg;5;kg;22,99;21,49;26,90;10/01;disponivel;Preço de clube: informe o CPF cadastrado no caixa.;sim\n";
+      +"7891000100103;Arroz branco tipo 1;Qualitá;Mercearia;Pacote 5 kg;5;kg;22,99;21,49;26,90;10/01;disponivel;Preço de clube: informe o CPF cadastrado no caixa.;sim\n"
+      +"7891000100202;Leite integral UHT;Qualitá;Frios e laticínios;Caixa 1 L;1;L;4,79;4,49;;10/01;disponivel;;nao\n"
+      +";Banana prata;Hortifruti do dia;Hortifruti;Preço por kg;1;kg;6,49;;7,99;08/01;poucas unidades;;nao\n";
     var blob = new Blob(["\ufeff"+csv], {type:"text/csv;charset=utf-8"});
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "modelo-importacao-mercado-facil.csv";
+    a.download = "planilha-modelo-marketmate.csv";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
-    toast("Modelo de planilha baixado");
+    toast("Planilha modelo baixada. É só preencher e subir de volta.");
   }
   else if (action==="edit-product"){
-    state.editingId = id; render();
+    state.editingId = id; state.parceiroMetodo = "manual";
+    state.fotoTemp = null; state.confirmDeleteId = null;
+    render();
     var form = document.getElementById("partner-form");
     if (form) form.scrollIntoView({behavior:"smooth", block:"start"});
   }
-  else if (action==="cancel-edit"){ state.editingId = null; render(); }
+  else if (action==="delete-product"){ state.confirmDeleteId = id; render(); }
+  else if (action==="cancel-delete"){ state.confirmDeleteId = null; render(); }
+  else if (action==="confirm-delete"){
+    var contaDelete = contaAtual();
+    if (contaDelete){
+      var chaveDelete = contaDelete.mercadoId + "|" + id;
+      var registroDelete = state.overrides[chaveDelete];
+      if (registroDelete && registroDelete.accountId === contaDelete.id){
+        delete state.overrides[chaveDelete];
+        var produtoDelete = produto(id);
+        var aindaUsado = Object.keys(state.overrides).some(function(k){
+          return k.split("|").slice(1).join("|") === id;
+        });
+        if (produtoDelete && produtoDelete.real && !aindaUsado){
+          PRODUTOS = PRODUTOS.filter(function(x){ return x.id !== id; });
+          demoDB.customProducts = demoDB.customProducts.filter(function(x){ return x.id !== id; });
+          delete state.lista[id]; delete state.escolhasProduto[id];
+        }
+        tocarConta(contaDelete);
+        toast("Produto excluído do seu catálogo");
+      }
+    }
+    state.confirmDeleteId = null;
+    if (state.editingId === id) state.editingId = null;
+    render();
+  }
+  else if (action==="cancel-edit"){ state.editingId = null; state.fotoTemp = null; render(); }
 });
 document.addEventListener("keydown", function(ev){
   if (ev.key==="Escape") fecharModal();
